@@ -1,5 +1,6 @@
 import { Hero } from "@/components/home/hero"
 import { BuyersStrip } from "@/components/home/buyers-strip"
+import { Compliance } from "@/components/home/compliance"
 import { Process } from "@/components/home/process"
 import { ProductsIndex } from "@/components/home/products-index"
 import { PullQuote } from "@/components/home/pull-quote"
@@ -16,7 +17,8 @@ export default function HomePage() {
       <ProductsIndex />
       <Services />
       <Process />
-      {/* Next: compliance, quote form, footer */}
+      <Compliance />
+      {/* Next: quote form, footer */}
     </>
   )
 }
