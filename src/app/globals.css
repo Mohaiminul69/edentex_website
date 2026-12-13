@@ -18,6 +18,7 @@
   --deep: #232327; /* dark sections */
   --soft: #5a5a5e; /* secondary text */
   --sand: #eae4d7; /* callout bands */
+  --on-sand: #3e3e42; /* body text on sand (from the mock-up) */
   --grey: #f3f3f1; /* alternate sections, form fields */
   --line: #e2e2df; /* hairlines on white */
   --line-grey: #cfcfcb; /* dividers on grey */
@@ -72,6 +73,7 @@
   --color-deep: var(--deep);
   --color-soft: var(--soft);
   --color-sand: var(--sand);
+  --color-on-sand: var(--on-sand);
   --color-grey: var(--grey);
   --color-line: var(--line);
   --color-line-grey: var(--line-grey);
