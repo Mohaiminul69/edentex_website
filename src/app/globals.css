@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------
+   EdenTex Group design tokens (HANDOFF.md · Version 3 · Teal)
+   ------------------------------------------------------------------ */
+:root {
+  /* colour */
+  --teal: #2e7a77; /* the only accent */
+  --teal-dark: #1f5c59; /* teal text on sand backgrounds */
+  --mint: #bfe3da; /* accent on dark sections */
+  --teal-tint: #e3efeb; /* knit texture base, upload box */
+  --photo-slot: #d6e6e1; /* empty photo frames */
+  --ink: #141414; /* text, dark buttons */
+  --deep: #232327; /* dark sections */
+  --soft: #5a5a5e; /* secondary text */
+  --sand: #eae4d7; /* callout bands */
+  --grey: #f3f3f1; /* alternate sections, form fields */
+  --line: #e2e2df; /* hairlines on white */
+  --line-grey: #cfcfcb; /* dividers on grey */
+  --dline: #3c3c42; /* dividers on dark */
+  --on-dark: #d8d4d0; /* body text on dark */
+  --on-dark-label: #c9c5c1; /* labels on dark */
+  --whatsapp: #1a8f48;
+  --white: #ffffff;
+
+  /* type: swap --font-sans-brand to change the main family site-wide */
+  --font-sans-brand: var(--font-gill), "Gill Sans", "Gill Sans MT", system-ui, sans-serif;
+  --font-serif-brand: var(--font-instrument-serif), Georgia, serif;
+  --font-mono-brand: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* layout */
+  --container: 1280px;
+  --section-y: 120px;
+  --radius-card: 28px;
+  --radius-small: 22px;
+  --radius-field: 14px;
+
+  /* shadcn/ui semantic tokens, mapped to the brand */
+  --background: var(--white);
+  --foreground: var(--ink);
+  --card: var(--white);
+  --card-foreground: var(--ink);
+  --popover: var(--white);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--white);
+  --secondary: var(--grey);
+  --secondary-foreground: var(--ink);
+  --muted: var(--grey);
+  --muted-foreground: var(--soft);
+  --accent: var(--teal-tint);
+  --accent-foreground: var(--teal-dark);
+  --destructive: #b42318;
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--teal);
+  --radius: 0.875rem; /* 14px = --radius-field */
+}
+
+@theme inline {
+  /* brand colours → bg-teal, text-soft, border-line, … */
+  --color-teal: var(--teal);
+  --color-teal-dark: var(--teal-dark);
+  --color-mint: var(--mint);
+  --color-teal-tint: var(--teal-tint);
+  --color-photo-slot: var(--photo-slot);
+  --color-ink: var(--ink);
+  --color-deep: var(--deep);
+  --color-soft: var(--soft);
+  --color-sand: var(--sand);
+  --color-grey: var(--grey);
+  --color-line: var(--line);
+  --color-line-grey: var(--line-grey);
+  --color-dline: var(--dline);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-label: var(--on-dark-label);
+  --color-whatsapp: var(--whatsapp);
+
+  /* shadcn semantic colours */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* fonts → font-sans, font-serif, font-mono */
+  --font-sans: var(--font-sans-brand);
+  --font-heading: var(--font-sans-brand);
+  --font-serif: var(--font-serif-brand);
+  --font-mono: var(--font-mono-brand);
+
+  /* radii */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-card: var(--radius-card);
+  --radius-small: var(--radius-small);
+  --radius-field: var(--radius-field);
+
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    line-height: normal; /* the mock-ups use the browser default */
+  }
+  :focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reusable utilities
+   ------------------------------------------------------------------ */
+
+/* 1280px container with 40px side padding (20px on phones) */
+@utility container-site {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 20px;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+}
+
+/* Small uppercase label: JetBrains Mono 12px, +0.14em */
+@utility label-mono {
+  font-family: var(--font-mono-brand);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Instrument Serif italic accent word inside headings */
+@utility serif-accent {
+  font-family: var(--font-serif-brand);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* Dashed teal rule under eyebrow labels */
+@utility rule-dashed {
+  border-top: 1.5px dashed var(--teal);
+}
+
+/* CSS-only fabric textures, copied from the mock-ups */
+@utility knit {
+  background-color: var(--teal-tint);
+  background-image: radial-gradient(
+    ellipse 7px 10px at 50% 50%,
+    transparent 52%,
+    rgba(15, 59, 57, 0.16) 56%,
+    rgba(15, 59, 57, 0.16) 66%,
+    transparent 70%
+  );
+  background-size: 16px 18px;
+}
+
+@utility woven {
+  background-color: #222226;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(223, 236, 232, 0.12) 0 3px, transparent 3px 9px),
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.2) 0 2px, transparent 2px 9px);
+}
