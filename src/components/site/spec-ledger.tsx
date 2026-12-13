@@ -1,5 +1,8 @@
 import { cn } from "cn"
 
+import { CountUp } from "./count-up"
+import { DecryptText } from "./decrypt-text"
+
 export type LedgerStat = { term: string; value: string; note: string }
 
 type SpecLedgerProps = {
@@ -49,7 +52,14 @@ export function SpecLedger({ label, number, stats, ariaLabel = "Order terms" }: 
           {stats.map((s, i) => (
             <div key={s.term} className={cellClasses(i, stats.length)}>
               <dt className="label-mono text-[11px] text-on-dark-label">{s.term}</dt>
-              <dd className="mt-3 text-[40px] font-light tracking-[-0.03em]">{s.value}</dd>
+              <dd className="mt-3 text-[40px] font-light tracking-[-0.03em]">
+                {/* Numbers count up; words such as "AQL" decrypt */}
+                {/\d/.test(s.value) ? (
+                  <CountUp value={s.value} delay={i * 0.08} />
+                ) : (
+                  <DecryptText value={s.value} delay={i * 0.08} />
+                )}
+              </dd>
               <dd className="mt-1 text-[15px] text-on-dark">{s.note}</dd>
             </div>
           ))}
