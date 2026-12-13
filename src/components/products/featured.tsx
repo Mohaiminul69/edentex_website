@@ -1,0 +1,62 @@
+import { PhotoSlot } from "@/components/site/photo-slot"
+import { Accent, SectionHeading } from "@/components/site/section-heading"
+
+const featured = [
+  {
+    code: "A · Featured",
+    title: "T-shirts and polos",
+    body: "The core of our range. 100% cotton jersey at 140 GSM for T-shirts, and 180–200 GSM for polos, for men, women and kids.",
+    photo: "White T-shirt photo",
+  },
+  {
+    code: "B · Featured",
+    title: "Denim and twill",
+    body: "Denim trousers and shorts in 98% cotton / 2% elastane, and twill trousers in 100% cotton. Sizes XS to XXXL.",
+    photo: "Denim fabric photo",
+  },
+  {
+    code: "C · Featured",
+    title: "Workwear",
+    body: "Twill and canvas jackets, bib pants and polyester micro fleece jackets, made for daily wear.",
+    photo: "Workwear photo",
+  },
+] as const
+
+/** Products: "What we make most." Three featured ranges with photo frames. */
+export function Featured() {
+  return (
+    <section aria-labelledby="featured-title" className="section-y">
+      <div className="container-site">
+        <SectionHeading
+          id="featured-title"
+          eyebrow="Featured"
+          title={
+            <>
+              What we make <Accent>most.</Accent>
+            </>
+          }
+          intro="Drop your own product photos into the frames below."
+        />
+
+        <ul className="mt-12 grid gap-x-6 gap-y-12 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+          {featured.map((f) => (
+            <li key={f.title} className="flex flex-col gap-[22px]">
+              <PhotoSlot
+                label={f.photo}
+                ratio="4 / 3"
+                sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
+              />
+              <div>
+                <p className="label-mono text-teal">{f.code}</p>
+                <h3 className="mt-2.5 text-[30px] font-light tracking-[-0.03em] md:text-[34px]">
+                  {f.title}
+                </h3>
+                <p className="mt-2 text-[17px] leading-normal text-soft">{f.body}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

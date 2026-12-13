@@ -1,5 +1,6 @@
 import Link from "next/link"
 
+import { EyebrowRule } from "@/components/site/eyebrow-rule"
 import { buttonVariants } from "@/components/ui/button"
 import { site } from "@/lib/site"
 import { SpecTag } from "./spec-tag"
@@ -8,12 +9,7 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="pt-12 md:pt-[88px]">
       <div className="container-site">
-        {/* Eyebrow row + dashed rule */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-          <p className="label-mono text-teal">Apparel buying house · Est. 2013</p>
-          <p className="label-mono text-soft">Knit &amp; woven · Europe · UK · USA</p>
-        </div>
-        <div className="rule-dashed mt-5" />
+        <EyebrowRule label="Apparel buying house · Est. 2013" meta="Knit & woven · Europe · UK · USA" />
 
         <div className="mt-11 grid items-center gap-14 pb-[72px] lg:grid-cols-[1.2fr_0.95fr]">
           {/* Copy */}
