@@ -1,6 +1,9 @@
 import type { Metadata } from "next"
 
+import { AllRanges } from "@/components/products/all-ranges"
+import { CustomStyles } from "@/components/products/custom-styles"
 import { Featured } from "@/components/products/featured"
+import { CtaBand } from "@/components/site/cta-band"
 import { PageHero } from "@/components/site/page-hero"
 import { Accent } from "@/components/site/section-heading"
 import { SpecLedger, type LedgerStat } from "@/components/site/spec-ledger"
@@ -37,7 +40,9 @@ export default function ProductsPage() {
       />
       <SpecLedger label="ETG · Order terms" number="No. 003" stats={orderTerms} />
       <Featured />
-      {/* Next: all ranges (filter), custom styles callout, CTA band */}
+      <AllRanges />
+      <CustomStyles />
+      <CtaBand />
     </>
   )
 }

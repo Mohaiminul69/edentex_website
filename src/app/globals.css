@@ -26,6 +26,7 @@
   --on-dark: #d8d4d0; /* body text on dark */
   --on-dark-label: #c9c5c1; /* labels on dark */
   --whatsapp: #1a8f48;
+  --whatsapp-ink: #1a7a3e; /* WhatsApp green for text links (from the mock-up) */
   --white: #ffffff;
 
   /* type: swap --font-sans-brand to change the main family site-wide */
@@ -81,6 +82,7 @@
   --color-on-dark: var(--on-dark);
   --color-on-dark-label: var(--on-dark-label);
   --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-ink: var(--whatsapp-ink);
 
   /* shadcn semantic colours */
   --color-background: var(--background);

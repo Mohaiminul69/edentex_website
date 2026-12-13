@@ -21,6 +21,9 @@ const buttonVariantsBase = cva(
           "border-[1.5px] border-ink bg-transparent text-ink hover:bg-ink/[0.06]",
         /** White pill for dark sections */
         light: "bg-white text-ink hover:bg-grey",
+        /** White outline pill for dark sections */
+        "outline-light":
+          "border-[1.5px] border-white bg-transparent text-white hover:bg-white/10",
         /** WhatsApp green */
         whatsapp: "bg-whatsapp text-white hover:bg-[#157A3D]",
         ghost: "hover:bg-grey hover:text-ink aria-expanded:bg-grey",
