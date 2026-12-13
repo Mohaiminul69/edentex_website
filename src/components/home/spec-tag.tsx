@@ -23,13 +23,14 @@ export function SpecTag({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "w-[min(360px,88%)] -rotate-4 border-[1.5px] border-ink bg-white px-[30px] pt-[62px] pb-[26px] shadow-[14px_14px_0_var(--mint)]",
+        "relative w-full -rotate-4 border-[1.5px] border-ink bg-white px-[30px] pt-[62px] pb-[26px] shadow-[14px_14px_0_var(--mint)]",
         className
       )}
     >
       {/* Punched hole */}
       <span
         aria-hidden="true"
+        data-tag-hole
         className="absolute top-[22px] left-1/2 -ml-2.5 size-5 rounded-full border-[1.5px] border-ink bg-grey"
       />
 

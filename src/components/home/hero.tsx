@@ -4,6 +4,7 @@ import { EyebrowRule } from "@/components/site/eyebrow-rule"
 import { buttonVariants } from "@/components/ui/button"
 import { site } from "@/lib/site"
 import { SpecTag } from "./spec-tag"
+import { SwingTag } from "./swing-tag"
 
 export function Hero() {
   return (
@@ -59,24 +60,13 @@ function HeroArt() {
         Swatch · cotton single jersey
       </p>
 
-      {/* Dashed thread leading to the tag's hole */}
-      <svg
-        aria-hidden="true"
-        className="absolute -top-2 left-[min(160px,40%)]"
-        width="130"
-        height="120"
-        viewBox="0 0 130 120"
+      {/* Spec tag hanging from its dashed thread (SwingTag draws the thread) */}
+      <SwingTag
+        className="relative w-[min(360px,88%)] lg:absolute lg:top-[90px] lg:left-0 lg:w-[360px]"
+        threadClassName="absolute -top-2 left-[min(160px,40%)]"
       >
-        <path
-          d="M8 0 C 40 60, 90 40, 110 112"
-          fill="none"
-          stroke="var(--teal)"
-          strokeWidth="2.5"
-          strokeDasharray="7 6"
-        />
-      </svg>
-
-      <SpecTag className="relative lg:absolute lg:top-[90px] lg:left-0 lg:w-[360px]" />
+        <SpecTag />
+      </SwingTag>
 
       <div className="relative z-10 -mt-16 ml-auto w-[250px] bg-deep px-6 py-[22px] text-white sm:mr-6 lg:absolute lg:right-6 lg:bottom-14 lg:m-0">
         <p className="label-mono text-[11px] text-mint">Free samples</p>
