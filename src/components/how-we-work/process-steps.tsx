@@ -1,0 +1,94 @@
+import { cn } from "cn"
+
+import { PhotoSlot } from "@/components/site/photo-slot"
+import { Accent, SectionHeading } from "@/components/site/section-heading"
+
+const steps = [
+  {
+    photo: "Swatches and sketches photo",
+    title: "You send an inquiry",
+    body: "Send a sketch, reference photo or tech pack with your quantity and timeline. We reply with questions and an initial quote.",
+  },
+  {
+    photo: "Textile looms photo",
+    title: "We match the right factory",
+    body: "We choose the partner factory best suited to your product and quantity. You do not need to search or compare factories yourself.",
+  },
+  {
+    photo: "Fabric samples photo",
+    title: "Sampling",
+    body: "Free samples, 2 pcs per style, ready in 5–7 working days. We pay the courier. You approve a sample before production starts.",
+    highlight: true,
+  },
+  {
+    photo: "Sewing line photo",
+    title: "Production follow-up",
+    body: "Our team follows your order in Bangladesh and keeps you updated by email and WhatsApp. Video calls are available on request.",
+  },
+  {
+    photo: "Fabric inspection photo",
+    title: "Quality control",
+    body: "We inspect goods against an agreed AQL standard (1.5 / 2.5). If an inspection fails, we re-inspect.",
+  },
+  {
+    photo: "Container port photo",
+    title: "Shipping",
+    body: "Packing, documents and booking from Chattogram port, by sea or by air. You can also use your own forwarder.",
+  },
+] as const
+
+/** How we work "Our process": six photo cards; step 03 (free sampling) is highlighted in teal. */
+export function ProcessSteps() {
+  return (
+    <section aria-labelledby="process-title" className="section-y">
+      <div className="container-site">
+        <SectionHeading
+          id="process-title"
+          eyebrow="Our process"
+          title={
+            <>
+              Six steps from inquiry <Accent>to shipment.</Accent>
+            </>
+          }
+          intro="About 90 days from approved sample to shipment, followed by our team in Bangladesh at every step."
+        />
+
+        <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {steps.map((s, i) => {
+            const hl = "highlight" in s
+            return (
+              <li
+                key={s.title}
+                className={cn(
+                  "flex flex-col gap-[22px] rounded-card border px-4 pt-4 pb-7",
+                  hl ? "border-teal bg-teal text-white" : "border-line bg-white",
+                )}
+              >
+                <PhotoSlot
+                  label={s.photo}
+                  ratio="16 / 10"
+                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                  className="rounded-[18px]"
+                />
+                <div className="px-3">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-[56px] leading-none font-light tracking-[-0.04em]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    {hl && (
+                      <span className="label-mono rounded-full border border-white px-3 py-1.5 text-[11px]">Free</span>
+                    )}
+                  </div>
+                  <h3 className="mt-3.5 text-[26px] font-normal tracking-[-0.02em]">{s.title}</h3>
+                  <p className={cn("mt-2 text-[16px] leading-[1.5]", hl ? "text-[#E6F2EF]" : "text-soft")}>
+                    {s.body}
+                  </p>
+                </div>
+              </li>
+            )
+          })}
+        </ol>
+      </div>
+    </section>
+  )
+}

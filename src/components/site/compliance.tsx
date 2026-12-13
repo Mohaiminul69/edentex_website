@@ -1,4 +1,6 @@
+import type { ReactNode } from "react"
 import Image from "next/image"
+import { cn } from "cn"
 
 const certificates = [
   { src: "/certificates/bsci.png", alt: "BSCI", width: 379, height: 148 },
@@ -7,12 +9,27 @@ const certificates = [
   { src: "/certificates/accord.png", alt: "Accord", width: 371, height: 188 },
 ] as const
 
-/** Home "Partner factory compliance": short statement + certificate logo strip. */
-export function Compliance() {
+type ComplianceProps = {
+  /** Short paragraph under the heading (Home) */
+  description?: ReactNode
+  /** Note below the whole block (How we work) */
+  footnote?: ReactNode
+  /** Dark rule above the block (Home) */
+  topRule?: boolean
+  className?: string
+}
+
+/** "Partner factory compliance": heading + certificate logo strip. Used on Home and How we work. */
+export function Compliance({ description, footnote, topRule, className }: ComplianceProps) {
   return (
-    <section aria-labelledby="compliance-title" className="pb-[72px] md:pb-[120px]">
+    <section aria-labelledby="compliance-title" className={className}>
       <div className="container-site">
-        <div className="grid items-center gap-10 border-t-[1.5px] border-ink pt-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div
+          className={cn(
+            "grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16",
+            topRule && "border-t-[1.5px] border-ink pt-10",
+          )}
+        >
           <div>
             <p className="label-mono text-teal">Partner factory compliance</p>
             <h2
@@ -21,9 +38,7 @@ export function Compliance() {
             >
               Factories that hold the audits your buyers ask for.
             </h2>
-            <p className="mt-3.5 text-[16px] text-soft">
-              Certificates belong to our partner factories. EdenTex Group is a member of BGBA.
-            </p>
+            {description && <p className="mt-3.5 text-[16px] text-soft">{description}</p>}
           </div>
 
           {/* 1px gaps over a line-coloured background draw the dividers at any column count */}
@@ -42,6 +57,8 @@ export function Compliance() {
             ))}
           </ul>
         </div>
+
+        {footnote && <p className="mt-7 max-w-[900px] text-[16px] leading-[1.55] text-soft">{footnote}</p>}
       </div>
     </section>
   )

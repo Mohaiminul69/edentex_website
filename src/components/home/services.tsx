@@ -1,3 +1,4 @@
+import { NumberedList } from "@/components/site/numbered-list"
 import { Accent, SectionHeading } from "@/components/site/section-heading"
 
 const services = [
@@ -52,20 +53,7 @@ export function Services() {
           </div>
         </div>
 
-        <ol className="border-b border-line-grey">
-          {services.map((s, i) => (
-            <li
-              key={s.title}
-              className="grid grid-cols-[48px_1fr] gap-5 border-t border-line-grey py-6 md:grid-cols-[72px_1fr] md:py-[30px]"
-            >
-              <span className="label-mono pt-2 text-teal">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3 className="text-[26px] font-normal tracking-[-0.025em] md:text-[32px]">{s.title}</h3>
-                <p className="mt-2 text-[17px] leading-normal text-soft">{s.body}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <NumberedList items={services} />
       </div>
     </section>
   )

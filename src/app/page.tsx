@@ -1,6 +1,6 @@
 import { Hero } from "@/components/home/hero"
 import { BuyersStrip } from "@/components/home/buyers-strip"
-import { Compliance } from "@/components/home/compliance"
+import { Compliance } from "@/components/site/compliance"
 import { Process } from "@/components/home/process"
 import { ProductsIndex } from "@/components/home/products-index"
 import { PullQuote } from "@/components/home/pull-quote"
@@ -18,7 +18,11 @@ export default function HomePage() {
       <ProductsIndex />
       <Services />
       <Process />
-      <Compliance />
+      <Compliance
+        topRule
+        description="Certificates belong to our partner factories. EdenTex Group is a member of BGBA."
+        className="pb-[72px] md:pb-[120px]"
+      />
       <QuoteSection />
     </>
   )
