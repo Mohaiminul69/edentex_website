@@ -3,7 +3,6 @@ import { cn } from "cn"
 
 import { Chip } from "@/components/site/chip"
 import { Accent, SectionHeading } from "@/components/site/section-heading"
-import { site } from "@/lib/site"
 
 const families = [
   {
@@ -63,7 +62,7 @@ export function ProductsIndex() {
 function ProductRow({ family: f }: { family: (typeof families)[number] }) {
   return (
     <Link
-      href={site.quoteHref}
+      href="#quote"
       className="group grid items-center gap-x-10 gap-y-5 py-8 md:grid-cols-[1fr_220px] md:py-10 lg:grid-cols-[120px_1.2fr_1.3fr_240px]"
     >
       <p className="label-mono text-soft">{f.code}</p>

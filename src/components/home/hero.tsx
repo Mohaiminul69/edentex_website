@@ -36,7 +36,7 @@ export function Hero() {
               <Link href={site.quoteHref} className={buttonVariants()}>
                 Request a quote <span aria-hidden="true">→</span>
               </Link>
-              <Link href={site.quoteHref} className={buttonVariants({ variant: "outline" })}>
+              <Link href="#quote" className={buttonVariants({ variant: "outline" })}>
                 Get free samples
               </Link>
             </div>

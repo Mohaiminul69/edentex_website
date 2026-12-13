@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Instrument_Serif, JetBrains_Mono } from "next/font/google";
 
+import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { WhatsAppCta } from "@/components/site/whatsapp-cta";
 import "./globals.css";
 
 /*
@@ -51,6 +53,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh overflow-x-clip">
         <SiteHeader />
         <main id="main">{children}</main>
+        <SiteFooter />
+        <WhatsAppCta />
       </body>
     </html>
   );

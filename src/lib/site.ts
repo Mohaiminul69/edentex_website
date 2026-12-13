@@ -14,6 +14,9 @@ export const site = {
   phoneHref: "tel:+8801973097066",
   whatsappHref: "https://wa.me/8801973097066",
   timezoneLabel: "Dhaka · GMT+6",
+  office: "House 6, Road 3/1, Block-B, Section-12, Pallabi, Mirpur, Dhaka-1216",
+  hours: "8:00–17:00 Dhaka time (GMT+6)",
+  tagline: "Experts in all knit & woven apparel",
 } as const
 
 /** True when `href` is the current page (or a parent section of it). */

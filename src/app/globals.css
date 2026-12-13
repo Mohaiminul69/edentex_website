@@ -227,3 +227,10 @@
     font-size: 72px;
   }
 }
+
+/* Smooth in-page jumps (e.g. to #quote), only when the visitor allows motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
