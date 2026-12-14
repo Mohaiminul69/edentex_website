@@ -1,47 +1,41 @@
-import Image from "next/image"
 import Link from "next/link"
 import { cn } from "cn"
 
 import { rangeTerms, type ProductRange } from "@/lib/ranges"
 import { site } from "@/lib/site"
 
+import { RangeCarousel } from "./range-carousel"
+
 /*
  * One product range.
- *   phone  stacked: number + swatch, name, fabrics, terms
- *   md     swatch column on the left, everything else stacked on the right
- *   lg     4 columns as in the mock-up: number/swatch | name | fabrics | terms
+ *   phone  stacked: number, photo frame (full width), name, fabrics, terms
+ *   md     photo column on the left, everything else stacked on the right
+ *   lg     4 columns: number/photo | name | fabrics | terms
  */
 export function RangeRow({ range, number }: { range: ProductRange; number: number }) {
   const id = `range-${number}`
   return (
     <article
       aria-labelledby={id}
-      className="grid items-start gap-x-10 gap-y-5 border-t border-line-grey py-8 md:grid-cols-[120px_1fr] md:py-9 lg:grid-cols-[150px_1.1fr_1.4fr_220px]"
+      className="grid items-start gap-x-10 gap-y-5 border-t border-line-grey py-8 md:grid-cols-[170px_1fr] md:py-9 lg:grid-cols-[170px_1.1fr_1.4fr_220px] xl:grid-cols-[210px_1.1fr_1.4fr_220px]"
     >
-      <div className="flex items-center gap-4 md:row-span-3 md:flex-col md:items-start md:gap-3.5 lg:row-span-1">
+      <div className="flex flex-col gap-3.5 md:row-span-3 lg:row-span-1">
         <p className="label-mono text-teal">
           {String(number).padStart(2, "0")} · {range.category}
         </p>
-        {/* Photo frame for ranges with a photo; the rest keep the small fabric swatch from the mock-up */}
-        <div
-          aria-hidden={range.photo ? undefined : true}
-          className={cn(
+        {/* Photo frame: full width on phones, the left column from md. The fabric texture
+            shows underneath while photos load, and on its own until a range has photos. */}
+        {(() => {
+          const frame = cn(
             range.category === "Knit" ? "knit" : "woven",
-            range.photo
-              ? "relative order-first size-20 flex-none overflow-hidden rounded-[14px] md:order-none md:aspect-[4/5] md:size-auto md:w-full md:rounded-[18px]"
-              : "order-first size-12 flex-none rounded-[14px] md:order-none md:size-[72px] md:rounded-[18px]",
-          )}
-        >
-          {range.photo && (
-            <Image
-              src={range.photo.src}
-              alt={range.photo.alt}
-              fill
-              sizes="(min-width: 1024px) 150px, (min-width: 768px) 120px, 80px"
-              className="object-cover"
-            />
-          )}
-        </div>
+            "aspect-[4/3] w-full rounded-[18px] md:aspect-[4/5]",
+          )
+          return range.photos?.length ? (
+            <RangeCarousel photos={range.photos} label={range.name} className={frame} />
+          ) : (
+            <div aria-hidden="true" className={frame} />
+          )
+        })()}
       </div>
 
       <div>
