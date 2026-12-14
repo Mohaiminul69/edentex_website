@@ -24,8 +24,10 @@ const featured = [
     title: "Workwear",
     body: "Twill and canvas jackets, bib pants and polyester micro fleece jackets, made for daily wear.",
     photo: "Workwear photo",
-    src: cloudinary("workwear-overalls"),
-    alt: "A worker in yellow bib overalls and work gloves",
+    src: cloudinary("workwear-coverall"),
+    alt: "A person in a dark blue cotton coverall with rolled cuffs",
+    // Portrait photo in a 4:3 frame: keep the collar, chest pocket and cuffs in view
+    position: "50% 20%",
   },
 ] as const
 
@@ -52,6 +54,7 @@ export function Featured() {
                 label={f.photo}
                 src={"src" in f ? f.src : undefined}
                 alt={"alt" in f ? f.alt : undefined}
+                position={"position" in f ? f.position : undefined}
                 ratio="4 / 3"
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />
