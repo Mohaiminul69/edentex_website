@@ -1,5 +1,6 @@
 import { PhotoSlot } from "@/components/site/photo-slot"
 import { Accent, SectionHeading } from "@/components/site/section-heading"
+import { cloudinary } from "@/lib/photos"
 
 const featured = [
   {
@@ -7,7 +8,7 @@ const featured = [
     title: "T-shirts and polos",
     body: "The core of our range. 100% cotton jersey at 140 GSM for T-shirts, and 180–200 GSM for polos, for men, women and kids.",
     photo: "White T-shirt photo",
-    src: "/images/tshirts-folded.webp",
+    src: cloudinary("tshirts-folded"),
     alt: "Folded T-shirts stacked on shelves in neutral colours",
   },
   {
@@ -15,7 +16,7 @@ const featured = [
     title: "Denim and twill",
     body: "Denim trousers and shorts in 98% cotton / 2% elastane, and twill trousers in 100% cotton. Sizes XS to XXXL.",
     photo: "Denim fabric photo",
-    src: "/images/denim-stack.webp",
+    src: cloudinary("denim-stack"),
     alt: "A stack of folded denim jeans",
   },
   {
@@ -23,7 +24,7 @@ const featured = [
     title: "Workwear",
     body: "Twill and canvas jackets, bib pants and polyester micro fleece jackets, made for daily wear.",
     photo: "Workwear photo",
-    src: "/images/workwear-overalls.webp",
+    src: cloudinary("workwear-overalls"),
     alt: "A worker in yellow bib overalls and work gloves",
   },
 ] as const

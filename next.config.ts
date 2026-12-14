@@ -9,6 +9,12 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "11mb",
     },
   },
+  images: {
+    // Site photos live on Cloudinary (see src/lib/photos.ts); only this cloud is allowed
+    remotePatterns: [
+      { protocol: "https", hostname: "res.cloudinary.com", pathname: "/jc7nfqom/image/upload/**", search: "" },
+    ],
+  },
   partialPrefetching: true,
   turbopack: {
     rules: {

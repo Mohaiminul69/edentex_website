@@ -4,6 +4,7 @@ import { cn } from "cn"
 
 import { Chip } from "@/components/site/chip"
 import { Accent, SectionHeading } from "@/components/site/section-heading"
+import { cloudinary } from "@/lib/photos"
 
 const families = [
   {
@@ -13,7 +14,7 @@ const families = [
     items: ["T-shirts", "Polos", "Joggers", "Hoodies", "Kidswear", "Sleepwear"],
     cta: "Quote a knit style",
     texture: "knit",
-    photo: "/images/tshirts-rail.webp",
+    photo: cloudinary("tshirts-rail"),
   },
   {
     code: "B · 260–425 GSM",
@@ -22,7 +23,7 @@ const families = [
     items: ["Denim", "Twill trousers", "Jackets", "Workwear"],
     cta: "Quote a woven style",
     texture: "woven",
-    photo: "/images/denim-stack.webp",
+    photo: cloudinary("denim-stack"),
   },
 ] as const
 

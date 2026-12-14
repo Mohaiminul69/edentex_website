@@ -2,11 +2,12 @@ import { cn } from "cn"
 
 import { PhotoSlot } from "@/components/site/photo-slot"
 import { Accent, SectionHeading } from "@/components/site/section-heading"
+import { cloudinary } from "@/lib/photos"
 
 const steps = [
   {
     photo: "Swatches and sketches photo",
-    src: "/images/step-sketches.webp",
+    src: cloudinary("step-sketches"),
     alt: "Fabric swatches and clothing design sketches on a table",
     title: "You send an inquiry",
     body: "Send a sketch, reference photo or tech pack with your quantity and timeline. We reply with questions and an initial quote.",
@@ -17,7 +18,7 @@ const steps = [
   },
   {
     photo: "Fabric samples photo",
-    src: "/images/step-sampling-studio.webp",
+    src: cloudinary("step-sampling-studio"),
     alt: "Sample room with sewing machines, mannequins and sketches",
     title: "Sampling",
     body: "Free samples, 2 pcs per style, ready in 5–7 working days. We pay the courier. You approve a sample before production starts.",
@@ -25,21 +26,21 @@ const steps = [
   },
   {
     photo: "Sewing line photo",
-    src: "/images/step-sewing-line.webp",
+    src: cloudinary("step-sewing-line"),
     alt: "Workers sewing garments on a production line in Bangladesh",
     title: "Production follow-up",
     body: "Our team follows your order in Bangladesh and keeps you updated by email and WhatsApp. Video calls are available on request.",
   },
   {
     photo: "Fabric inspection photo",
-    src: "/images/step-fabric-inspection.webp",
+    src: cloudinary("step-fabric-inspection"),
     alt: "A worker inspecting fabric in a Bangladesh garment factory",
     title: "Quality control",
     body: "We inspect goods against an agreed AQL standard (1.5 / 2.5). If an inspection fails, we re-inspect.",
   },
   {
     photo: "Container port photo",
-    src: "/images/step-port-night.webp",
+    src: cloudinary("step-port-night"),
     alt: "Chattogram Port, Bangladesh, at night",
     title: "Shipping",
     body: "Packing, documents and booking from Chattogram port, by sea or by air. You can also use your own forwarder.",
