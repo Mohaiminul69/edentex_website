@@ -13,6 +13,9 @@ const steps = [
     body: "Send a sketch, reference photo or tech pack with your quantity and timeline. We reply with questions and an initial quote.",
   },
   {
+    photo: "Textile looms photo",
+    src: cloudinary("step-textile-loom"),
+    alt: "Close-up of the gears of an industrial weaving loom",
     title: "We match the right factory",
     body: "We choose the partner factory best suited to your product and quantity. You do not need to search or compare factories yourself.",
   },
