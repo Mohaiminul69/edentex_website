@@ -1,5 +1,4 @@
 import Link from "next/link"
-import { cn } from "cn"
 
 import { rangeTerms, type ProductRange } from "@/lib/ranges"
 import { site } from "@/lib/site"
@@ -23,19 +22,14 @@ export function RangeRow({ range, number }: { range: ProductRange; number: numbe
         <p className="label-mono text-teal">
           {String(number).padStart(2, "0")} · {range.category}
         </p>
-        {/* Photo frame: full width on phones, the left column from md. The fabric texture
-            shows underneath while photos load, and on its own until a range has photos. */}
-        {(() => {
-          const frame = cn(
-            range.category === "Knit" ? "knit" : "woven",
-            "aspect-[4/3] w-full rounded-[18px] md:aspect-[4/5]",
-          )
-          return range.photos?.length ? (
-            <RangeCarousel photos={range.photos} label={range.name} className={frame} />
-          ) : (
-            <div aria-hidden="true" className={frame} />
-          )
-        })()}
+        {/* Photo carousel: up to 320px wide on phones, the left column from md.
+            Until a range has photos it shows the fabric texture. */}
+        <RangeCarousel
+          photos={range.photos}
+          label={range.name}
+          texture={range.category === "Knit" ? "knit" : "woven"}
+          delay={(number - 1) * 300}
+        />
       </div>
 
       <div>
