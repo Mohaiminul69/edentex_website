@@ -7,18 +7,24 @@ const featured = [
     title: "T-shirts and polos",
     body: "The core of our range. 100% cotton jersey at 140 GSM for T-shirts, and 180–200 GSM for polos, for men, women and kids.",
     photo: "White T-shirt photo",
+    src: "/images/tshirts-folded.webp",
+    alt: "Folded T-shirts stacked on shelves in neutral colours",
   },
   {
     code: "B · Featured",
     title: "Denim and twill",
     body: "Denim trousers and shorts in 98% cotton / 2% elastane, and twill trousers in 100% cotton. Sizes XS to XXXL.",
     photo: "Denim fabric photo",
+    src: "/images/denim-stack.webp",
+    alt: "A stack of folded denim jeans",
   },
   {
     code: "C · Featured",
     title: "Workwear",
     body: "Twill and canvas jackets, bib pants and polyester micro fleece jackets, made for daily wear.",
     photo: "Workwear photo",
+    src: "/images/workwear-overalls.webp",
+    alt: "A worker in yellow bib overalls and work gloves",
   },
 ] as const
 
@@ -43,6 +49,8 @@ export function Featured() {
             <li key={f.title} className="flex flex-col gap-[22px]">
               <PhotoSlot
                 label={f.photo}
+                src={"src" in f ? f.src : undefined}
+                alt={"alt" in f ? f.alt : undefined}
                 ratio="4 / 3"
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
               />

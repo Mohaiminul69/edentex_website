@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { cn } from "cn"
 
@@ -21,10 +22,26 @@ export function RangeRow({ range, number }: { range: ProductRange; number: numbe
         <p className="label-mono text-teal">
           {String(number).padStart(2, "0")} · {range.category}
         </p>
+        {/* Photo frame for ranges with a photo; the rest keep the small fabric swatch from the mock-up */}
         <div
-          aria-hidden="true"
-          className={cn(range.category === "Knit" ? "knit" : "woven", "order-first size-12 rounded-[14px] md:order-none md:size-[72px] md:rounded-[18px]")}
-        />
+          aria-hidden={range.photo ? undefined : true}
+          className={cn(
+            range.category === "Knit" ? "knit" : "woven",
+            range.photo
+              ? "relative order-first size-20 flex-none overflow-hidden rounded-[14px] md:order-none md:aspect-[4/5] md:size-auto md:w-full md:rounded-[18px]"
+              : "order-first size-12 flex-none rounded-[14px] md:order-none md:size-[72px] md:rounded-[18px]",
+          )}
+        >
+          {range.photo && (
+            <Image
+              src={range.photo.src}
+              alt={range.photo.alt}
+              fill
+              sizes="(min-width: 1024px) 150px, (min-width: 768px) 120px, 80px"
+              className="object-cover"
+            />
+          )}
+        </div>
       </div>
 
       <div>

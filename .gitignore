@@ -42,3 +42,6 @@ next-env.d.ts
 
 # design handoff: keep only the zip in git, not the extracted folder
 /etg-website-handoff/
+
+# local working files (test scripts, screenshots, downloads)
+/.scratch/

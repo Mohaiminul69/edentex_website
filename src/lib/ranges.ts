@@ -10,6 +10,8 @@ export type ProductRange = {
   fabrics: string[]
   /** Extra line under MOQ · Lead time, e.g. size range */
   note?: string
+  /** Stock photo (Unsplash / Pexels) (mood, not ETG products); the fabric texture shows until one is set */
+  photo?: { src: string; alt: string }
 }
 
 /** MOQ and lead time are the same for every range today. */

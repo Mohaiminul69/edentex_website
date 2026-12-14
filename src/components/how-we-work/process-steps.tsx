@@ -6,32 +6,41 @@ import { Accent, SectionHeading } from "@/components/site/section-heading"
 const steps = [
   {
     photo: "Swatches and sketches photo",
+    src: "/images/step-sketches.webp",
+    alt: "Fabric swatches and clothing design sketches on a table",
     title: "You send an inquiry",
     body: "Send a sketch, reference photo or tech pack with your quantity and timeline. We reply with questions and an initial quote.",
   },
   {
-    photo: "Textile looms photo",
     title: "We match the right factory",
     body: "We choose the partner factory best suited to your product and quantity. You do not need to search or compare factories yourself.",
   },
   {
     photo: "Fabric samples photo",
+    src: "/images/step-sampling-studio.webp",
+    alt: "Sample room with sewing machines, mannequins and sketches",
     title: "Sampling",
     body: "Free samples, 2 pcs per style, ready in 5–7 working days. We pay the courier. You approve a sample before production starts.",
     highlight: true,
   },
   {
     photo: "Sewing line photo",
+    src: "/images/step-sewing-line.webp",
+    alt: "Workers sewing garments on a production line in Bangladesh",
     title: "Production follow-up",
     body: "Our team follows your order in Bangladesh and keeps you updated by email and WhatsApp. Video calls are available on request.",
   },
   {
     photo: "Fabric inspection photo",
+    src: "/images/step-fabric-inspection.webp",
+    alt: "A worker inspecting fabric in a Bangladesh garment factory",
     title: "Quality control",
     body: "We inspect goods against an agreed AQL standard (1.5 / 2.5). If an inspection fails, we re-inspect.",
   },
   {
     photo: "Container port photo",
+    src: "/images/step-port-night.webp",
+    alt: "Chattogram Port, Bangladesh, at night",
     title: "Shipping",
     body: "Packing, documents and booking from Chattogram port, by sea or by air. You can also use your own forwarder.",
   },
@@ -61,15 +70,21 @@ export function ProcessSteps() {
                 key={s.title}
                 className={cn(
                   "flex flex-col gap-[22px] rounded-card border px-4 pt-4 pb-7",
+                  // A step without a photo sits its text at the bottom, level with its neighbours' text
+                  !("src" in s) && "justify-end",
                   hl ? "border-teal bg-teal text-white" : "border-line bg-white",
                 )}
               >
-                <PhotoSlot
-                  label={s.photo}
-                  ratio="16 / 10"
-                  sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-                  className="rounded-[18px]"
-                />
+                {"src" in s && (
+                  <PhotoSlot
+                    label={s.photo}
+                    src={s.src}
+                    alt={s.alt}
+                    ratio="16 / 10"
+                    sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+                    className="rounded-[18px]"
+                  />
+                )}
                 <div className="px-3">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[56px] leading-none font-light tracking-[-0.04em]">

@@ -59,7 +59,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-6">
-          <p className="label-mono text-[11px] text-soft">© 2026 EdenTex Group (ETG)</p>
+          <p className="label-mono text-[11px] text-soft">© 2026 EdenTex Group (ETG) · Photos: Unsplash, Pexels</p>
           <p className="label-mono text-[11px] text-soft">{site.tagline}</p>
         </div>
       </div>

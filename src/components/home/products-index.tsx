@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { cn } from "cn"
 
@@ -12,6 +13,7 @@ const families = [
     items: ["T-shirts", "Polos", "Joggers", "Hoodies", "Kidswear", "Sleepwear"],
     cta: "Quote a knit style",
     texture: "knit",
+    photo: "/images/tshirts-rail.webp",
   },
   {
     code: "B · 260–425 GSM",
@@ -20,6 +22,7 @@ const families = [
     items: ["Denim", "Twill trousers", "Jackets", "Workwear"],
     cta: "Quote a woven style",
     texture: "woven",
+    photo: "/images/denim-stack.webp",
   },
 ] as const
 
@@ -85,13 +88,23 @@ function ProductRow({ family: f }: { family: (typeof families)[number] }) {
         </p>
       </div>
 
+      {/* Unsplash stock photo (mood, not ETG products) over the fabric texture, which shows while it loads.
+          Decorative: the link text already names the product. */}
       <div
         aria-hidden="true"
         className={cn(
           f.texture,
-          "h-40 rounded-3xl md:col-start-2 md:row-span-3 md:row-start-1 md:h-[200px] lg:col-start-4 lg:row-span-1"
+          "relative h-40 overflow-hidden rounded-3xl md:col-start-2 md:row-span-3 md:row-start-1 md:h-[200px] lg:col-start-4 lg:row-span-1"
         )}
-      />
+      >
+        <Image
+          src={f.photo}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 240px, (min-width: 768px) 220px, 92vw"
+          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+        />
+      </div>
     </Link>
   )
 }
