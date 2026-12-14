@@ -73,9 +73,13 @@ const restLengthOf = (g: Geometry) => {
   return Math.hypot(h.x - THREAD_START.x, h.y - THREAD_START.y)
 }
 
-/** Hole centre in the tag box, from layout sizes (unaffected by any animation). */
-function measureHole(holeEl: HTMLElement): Point {
-  const tag = holeEl.offsetParent as HTMLElement
+/**
+ * Hole centre in the tag box, from layout sizes (unaffected by any animation).
+ * Null while the tag is hidden (display: none has no offsetParent).
+ */
+function measureHole(holeEl: HTMLElement): Point | null {
+  const tag = holeEl.offsetParent as HTMLElement | null
+  if (!tag) return null
   const w = tag.offsetWidth
   const h = tag.offsetHeight
   const rot = parseFloat(getComputedStyle(tag).rotate) || 0
@@ -154,11 +158,15 @@ export function SwingTag({
     }
 
     const measure = () => {
+      // Next keeps a page you navigate away from mounted but hidden (display: none);
+      // nothing has a layout then, so keep the last geometry until it is shown again.
+      const hole = root.offsetParent ? measureHole(holeEl) : null
+      if (!hole) return
       const b = box.getBoundingClientRect()
       const s = svg.getBoundingClientRect()
       const next: Geometry = {
         offset: { x: root.offsetLeft - (s.left - b.left), y: root.offsetTop - (s.top - b.top) },
-        hole: measureHole(holeEl),
+        hole,
       }
       geoRef.current = next
       setGeo(next)
