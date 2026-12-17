@@ -38,9 +38,9 @@ export function SpecTag({ className }: { className?: string }) {
         <p className="label-mono text-teal">ETG · Spec tag</p>
         <p className="label-mono text-soft">No. 001</p>
       </div>
-      <p className="mt-2.5 text-[30px] leading-[1.05] font-normal tracking-[-0.03em]">Your next order</p>
+      <p className="trim-caps mt-4 text-[30px] leading-[1.05] font-normal tracking-[-0.03em]">Your next order</p>
 
-      <dl className="mt-[22px]">
+      <dl className="mt-[27px]">
         {specs.map((s) => (
           <div key={s.term} className="flex justify-between gap-3 border-t border-line py-[13px]">
             <dt className="label-mono text-soft">{s.term}</dt>

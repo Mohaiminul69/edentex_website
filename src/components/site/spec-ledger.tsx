@@ -54,7 +54,7 @@ export function SpecLedger({ label, number, stats, ariaLabel = "Order terms" }: 
           {stats.map((s, i) => (
             <div key={s.term} className={cellClasses(i, stats.length)}>
               <dt className="label-mono text-on-dark-label">{s.term}</dt>
-              <dd className="mt-3 text-[40px] font-light tracking-[-0.03em]">
+              <dd className="trim-caps mt-[22px] text-[40px] font-light tracking-[-0.03em]">
                 {/* Numbers count up; words such as "AQL" decrypt */}
                 {/\d/.test(s.value) ? (
                   <CountUp value={s.value} delay={i * 0.08} />
@@ -62,7 +62,7 @@ export function SpecLedger({ label, number, stats, ariaLabel = "Order terms" }: 
                   <DecryptText value={s.value} delay={i * 0.08} />
                 )}
               </dd>
-              <dd className="mt-1 text-[15px] text-on-dark">{s.note}</dd>
+              <dd className="mt-[13px] text-[15px] text-on-dark">{s.note}</dd>
             </div>
           ))}
         </dl>

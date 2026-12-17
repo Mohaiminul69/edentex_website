@@ -37,10 +37,10 @@ export function WhoWeAre() {
           {facts.map((f) => (
             <div key={f.term} className="bg-white p-6 md:p-[26px]">
               <dt className="label-mono text-soft">{f.term}</dt>
-              <dd className="mt-2.5 text-[36px] leading-none font-light tracking-[-0.03em] md:text-[40px]">
+              <dd className="trim-caps mt-4 text-[36px] leading-none font-light tracking-[-0.03em] md:text-[40px]">
                 {f.value}
               </dd>
-              <dd className="mt-1.5 text-soft">{f.detail}</dd>
+              <dd className="mt-3 text-soft">{f.detail}</dd>
             </div>
           ))}
         </dl>

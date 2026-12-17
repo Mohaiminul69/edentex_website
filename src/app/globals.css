@@ -229,6 +229,16 @@
   }
 }
 
+/*
+ * Cuts a one-line number or title down to its visible height (top of the capitals to the
+ * baseline), so margins around it are the real gaps. Gill Sans carries different line metrics
+ * for Apple devices than for Windows: without this, big numbers sit about 17% of their size
+ * higher on iPhones and touch the label above.
+ */
+@utility trim-caps {
+  text-box: trim-both cap alphabetic;
+}
+
 /* Section title: 72 / 1.0, light, −0.035em (≈56px on tablets, 40px on phones) */
 @utility section-title {
   font-size: 40px;

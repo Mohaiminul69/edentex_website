@@ -46,10 +46,10 @@ export function Services() {
 
           <div className="mt-11 rounded-card bg-white p-6 md:p-8">
             <p className="label-mono text-soft">First sample in</p>
-            <p className="mt-1.5 text-[96px] leading-[0.85] font-light tracking-[-0.05em] md:text-[128px]">
+            <p className="trim-caps mt-5 text-[96px] leading-[0.85] font-light tracking-[-0.05em] md:mt-6 md:text-[128px]">
               5–7
             </p>
-            <p className="mt-3 text-[20px] font-medium">working days, free of charge</p>
+            <p className="mt-5 text-[20px] font-medium">working days, free of charge</p>
           </div>
         </div>
 
