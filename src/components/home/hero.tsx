@@ -48,14 +48,14 @@ export function Hero() {
 }
 
 /*
- * On desktop (lg+) the pieces are absolutely placed in a 570px box, as in the mock-up.
+ * On desktop (lg+) the pieces are absolutely placed in a 627px box.
  * Below lg the tag and note flow in order (tag, then note overlapping its corner),
  * so nothing overflows on narrow screens.
  */
 function HeroArt() {
   return (
-    <div className="relative w-full max-w-[520px] pt-[90px] pb-6 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] lg:h-[570px] lg:max-w-none lg:p-0">
-      <div aria-hidden="true" className="knit absolute rounded-card top-2.5 right-0 bottom-0 w-[84%] lg:bottom-auto lg:h-[560px]" />
+    <div className="relative w-full max-w-[520px] pt-[90px] pb-6 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] lg:h-[627px] lg:max-w-none lg:p-0">
+      <div aria-hidden="true" className="knit absolute rounded-card top-2.5 right-0 bottom-0 w-[84%] lg:bottom-auto lg:h-[617px]" />
       <p className="label-mono absolute top-6 right-[18px] text-right text-soft max-sm:w-[132px] lg:max-xl:w-[132px]">
         Swatch · cotton single jersey
       </p>

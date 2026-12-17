@@ -24,7 +24,7 @@ const services = [
   },
 ] as const
 
-/** Home "Services": heading + first-sample card on the left, numbered list on the right. */
+/** Home "Services": heading on the left, numbered list on the right. */
 export function Services() {
   return (
     <section
@@ -33,25 +33,15 @@ export function Services() {
       className="section-y border-y border-line bg-grey"
     >
       <div className="container-site grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        <div>
-          <SectionHeading
-            id="services-title"
-            eyebrow="Services"
-            title={
-              <>
-                Everything between your design and <Accent>your warehouse.</Accent>
-              </>
-            }
-          />
-
-          <div className="mt-11 rounded-card bg-white p-6 md:p-8">
-            <p className="label-mono text-soft">First sample in</p>
-            <p className="trim-caps mt-5 text-[96px] leading-[0.85] font-light tracking-[-0.05em] md:mt-6 md:text-[128px]">
-              5–7
-            </p>
-            <p className="mt-5 text-[20px] font-medium">working days, free of charge</p>
-          </div>
-        </div>
+        <SectionHeading
+          id="services-title"
+          eyebrow="Services"
+          title={
+            <>
+              Everything between your design and <Accent>your warehouse.</Accent>
+            </>
+          }
+        />
 
         <NumberedList items={services} />
       </div>

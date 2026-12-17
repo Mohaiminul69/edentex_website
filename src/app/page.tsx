@@ -6,13 +6,11 @@ import { ProductsIndex } from "@/components/home/products-index"
 import { PullQuote } from "@/components/home/pull-quote"
 import { QuoteSection } from "@/components/home/quote-section"
 import { Services } from "@/components/home/services"
-import { SpecLedger } from "@/components/home/spec-ledger"
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <SpecLedger />
       <BuyersStrip />
       <PullQuote />
       <ProductsIndex />

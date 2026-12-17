@@ -2,7 +2,7 @@ import { Fragment } from "react"
 
 const buyers = ["Aldi UK", "LPP Poland"] as const
 
-/** "Buyers we have worked with": thin strip under the spec ledger. */
+/** "Buyers we have worked with": thin strip under the hero. */
 export function BuyersStrip() {
   return (
     <section aria-labelledby="buyers-title" className="border-b border-line">

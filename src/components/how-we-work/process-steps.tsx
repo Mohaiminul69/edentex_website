@@ -51,7 +51,7 @@ const steps = [
   },
 ] as const
 
-/** How we work "Our process": six photo cards; step 03 (free sampling) is teal, step 06 is black, as on Home. */
+/** How we work "Our process": six photo cards; step 03 (free sampling) is teal, step 06 is black. */
 export function ProcessSteps() {
   return (
     <section aria-labelledby="process-title" className="section-y">

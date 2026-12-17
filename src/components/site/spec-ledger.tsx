@@ -6,9 +6,9 @@ import { DecryptText } from "./decrypt-text"
 export type LedgerStat = { term: string; value: string; note: string }
 
 type SpecLedgerProps = {
-  /** e.g. "ETG · Spec sheet" */
+  /** e.g. "ETG · Order terms" */
   label: string
-  /** e.g. "No. 002" */
+  /** e.g. "No. 003" */
   number: string
   /** Six stats, shown 6 across on desktop */
   stats: ReadonlyArray<LedgerStat>
@@ -40,7 +40,7 @@ function cellClasses(i: number, count: number) {
   )
 }
 
-/** Dark woven band of order terms ("spec sheet"), used on Home and Products. */
+/** Dark woven band of order terms ("spec sheet"), used on Products. */
 export function SpecLedger({ label, number, stats, ariaLabel = "Order terms" }: SpecLedgerProps) {
   return (
     <section aria-label={ariaLabel} className="woven text-white">

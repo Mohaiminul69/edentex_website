@@ -5,6 +5,7 @@ const specs = [
   { term: "Samples", value: "Free · 5–7 working days" },
   { term: "Lead time", value: "90 days" },
   { term: "Quality", value: "AQL 1.5 / 2.5" },
+  { term: "Capacity", value: "1–1.2M pcs a month" },
   { term: "Port", value: "Chattogram, BD" },
 ] as const
 
