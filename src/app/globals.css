@@ -270,6 +270,17 @@
   }
 }
 
+/*
+ * The sticky header's height. Section links stop just below the header, and Next.js sees
+ * content behind the header as scrolled away, so a new page always opens at the very top.
+ */
+html {
+  scroll-padding-top: 72px;
+  @media (width >= 48rem) {
+    scroll-padding-top: 84px;
+  }
+}
+
 /* Smooth in-page jumps (e.g. to #quote), only when the visitor allows motion */
 @media (prefers-reduced-motion: no-preference) {
   html {

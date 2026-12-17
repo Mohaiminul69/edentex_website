@@ -48,6 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // Lets Next.js pause smooth scrolling while changing pages, so a new page opens at the very top
+      data-scroll-behavior="smooth"
       className={`${gill.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} antialiased`}
     >
       {/* Extensions such as ColorZilla add attributes to <body> before React loads;

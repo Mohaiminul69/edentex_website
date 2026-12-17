@@ -40,7 +40,7 @@ export function QuoteSection() {
     <section
       id="quote"
       aria-labelledby="quote-title"
-      className="section-y scroll-mt-[84px] bg-deep text-white"
+      className="section-y bg-deep text-white"
     >
       <div className="container-site grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-[72px]">
         <div>

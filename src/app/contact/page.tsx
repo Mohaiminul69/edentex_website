@@ -29,7 +29,7 @@ export default function ContactPage() {
         actions={null}
       />
 
-      <section id="quote" aria-label="Quote request" className="knit scroll-mt-[84px] py-14 md:py-20">
+      <section id="quote" aria-label="Quote request" className="knit py-14 md:py-20">
         <div className="container-site grid items-start gap-5 lg:gap-8 lg:grid-cols-[1.25fr_0.75fr]">
           <ContactForm />
           <ContactAside />

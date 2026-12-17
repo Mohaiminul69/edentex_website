@@ -42,7 +42,7 @@ export function AllRanges() {
     <section
       id="ranges"
       aria-labelledby="ranges-title"
-      className="section-y scroll-mt-[84px] border-y border-line bg-grey"
+      className="section-y border-y border-line bg-grey"
     >
       <div className="container-site">
         <SectionHeading
