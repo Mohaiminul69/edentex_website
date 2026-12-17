@@ -51,7 +51,7 @@ export function SpecLedger({ label, number, stats, ariaLabel = "Order terms" }: 
         <dl className="grid md:grid-cols-3 lg:grid-cols-6">
           {stats.map((s, i) => (
             <div key={s.term} className={cellClasses(i, stats.length)}>
-              <dt className="label-mono text-[11px] text-on-dark-label">{s.term}</dt>
+              <dt className="label-mono text-on-dark-label">{s.term}</dt>
               <dd className="mt-3 text-[40px] font-light tracking-[-0.03em]">
                 {/* Numbers count up; words such as "AQL" decrypt */}
                 {/\d/.test(s.value) ? (

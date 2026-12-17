@@ -16,7 +16,7 @@ export function RangeRow({ range, number }: { range: ProductRange; number: numbe
   return (
     <article
       aria-labelledby={id}
-      className="grid items-start gap-x-10 gap-y-5 border-t border-line-grey py-8 md:grid-cols-[170px_1fr] md:py-9 lg:grid-cols-[170px_1.1fr_1.4fr_220px] xl:grid-cols-[210px_1.1fr_1.4fr_220px]"
+      className="grid grid-cols-1 items-start gap-x-10 gap-y-5 border-t border-line-grey py-8 md:grid-cols-[170px_1fr] md:py-9 lg:grid-cols-[170px_1.1fr_1.4fr_220px] xl:grid-cols-[210px_1.1fr_1.4fr_220px]"
     >
       <div className="flex flex-col gap-3.5 md:row-span-3 lg:row-span-1">
         <p className="label-mono text-teal">
@@ -40,7 +40,7 @@ export function RangeRow({ range, number }: { range: ProductRange; number: numbe
       </div>
 
       <div>
-        <p className="label-mono text-[11px] text-soft">Fabric</p>
+        <p className="label-mono text-soft">Fabric</p>
         <ul className="mt-2 text-[16px] leading-[1.45]">
           {range.fabrics.map((f) => (
             <li key={f} className="py-1.5">
@@ -52,21 +52,21 @@ export function RangeRow({ range, number }: { range: ProductRange; number: numbe
 
       <div className="grid gap-3.5">
         <div>
-          <p className="label-mono text-[11px] text-soft">MOQ · Lead time</p>
+          <p className="label-mono text-soft">MOQ · Lead time</p>
           <p className="mt-1.5 text-[17px] font-medium">{rangeTerms}</p>
           {range.note && <p className="mt-1 text-[14px] text-soft">{range.note}</p>}
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-[15px] font-medium">
           <Link
             href={site.quoteHref}
-            className="inline-flex min-h-11 items-center text-teal underline-offset-4 hover:underline lg:min-h-0"
+            className="inline-flex min-h-11 items-center whitespace-nowrap text-teal underline-offset-4 hover:underline lg:min-h-0"
           >
             Request a quote <span aria-hidden="true">&nbsp;→</span>
             <span className="sr-only"> for {range.name}</span>
           </Link>
           <a
             href={site.whatsappHref}
-            className="inline-flex min-h-11 items-center text-whatsapp-ink underline-offset-4 hover:underline lg:min-h-0"
+            className="inline-flex min-h-11 items-center whitespace-nowrap text-whatsapp-ink underline-offset-4 hover:underline lg:min-h-0"
           >
             WhatsApp<span className="sr-only"> us about {range.name}</span>
           </a>

@@ -15,7 +15,7 @@ const steps: ReadonlyArray<{ title: string; body: string; tone?: Tone; badge?: s
 
 const toneClasses: Record<Tone, { card: string; body: string }> = {
   default: { card: "bg-grey", body: "text-soft" },
-  teal: { card: "bg-teal text-white", body: "text-[#F4E6E9]" },
+  teal: { card: "bg-teal text-white", body: "text-white" },
   dark: { card: "bg-deep text-white", body: "text-on-dark" },
 }
 
@@ -51,7 +51,7 @@ export function Process() {
                     {String(i + 1).padStart(2, "0")}
                   </p>
                   {step.badge && (
-                    <span className="label-mono rounded-full border border-white px-3 py-1.5 text-[11px]">
+                    <span className="label-mono rounded-full border border-white px-3 py-1.5">
                       {step.badge}
                     </span>
                   )}

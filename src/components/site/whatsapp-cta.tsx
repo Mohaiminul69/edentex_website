@@ -25,7 +25,7 @@ export function WhatsAppCta() {
         aria-label="Chat on WhatsApp"
         className={cn(
           buttonVariants({ variant: "whatsapp" }),
-          "fixed right-7 bottom-7 z-40 hidden min-h-[54px] gap-2.5 px-[22px] shadow-[0_18px_40px_-16px_rgba(16,32,31,0.6)] md:inline-flex"
+          "fixed right-7 bottom-7 z-40 hidden min-h-[54px] gap-2.5 px-[22px] shadow-[0_18px_40px_-16px_color-mix(in_oklch,var(--shade)_60%,var(--shade-0))] md:inline-flex"
         )}
       >
         <WhatsAppIcon />

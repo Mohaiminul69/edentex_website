@@ -76,7 +76,7 @@ function Connector() {
   return (
     <li aria-hidden="true" className="hidden items-center lg:flex">
       <svg width="40" height="10" viewBox="0 0 40 10" fill="none">
-        <line x1="2" y1="5" x2="38" y2="5" stroke="#1F5C59" strokeWidth="2.5" strokeDasharray="6 5" />
+        <line x1="2" y1="5" x2="38" y2="5" stroke="var(--teal-dark)" strokeWidth="2.5" strokeDasharray="6 5" />
       </svg>
     </li>
   )

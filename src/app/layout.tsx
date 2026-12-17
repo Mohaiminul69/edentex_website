@@ -52,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       {/* Extensions such as ColorZilla add attributes to <body> before React loads;
           this ignores attribute mismatches on <body> only, not on its children. */}
-      <body className="min-h-dvh overflow-x-clip" suppressHydrationWarning>
+      <body className="min-h-svh overflow-x-clip" suppressHydrationWarning>
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

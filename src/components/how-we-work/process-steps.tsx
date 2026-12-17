@@ -47,10 +47,11 @@ const steps = [
     alt: "Chattogram Port, Bangladesh, at night",
     title: "Shipping",
     body: "Packing, documents and booking from Chattogram port, by sea or by air. You can also use your own forwarder.",
+    dark: true,
   },
 ] as const
 
-/** How we work "Our process": six photo cards; step 03 (free sampling) is highlighted in teal. */
+/** How we work "Our process": six photo cards; step 03 (free sampling) is teal, step 06 is black, as on Home. */
 export function ProcessSteps() {
   return (
     <section aria-labelledby="process-title" className="section-y">
@@ -69,6 +70,7 @@ export function ProcessSteps() {
         <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {steps.map((s, i) => {
             const hl = "highlight" in s
+            const dark = "dark" in s
             return (
               <li
                 key={s.title}
@@ -76,7 +78,7 @@ export function ProcessSteps() {
                   "flex flex-col gap-[22px] rounded-card border px-4 pt-4 pb-7",
                   // A step without a photo sits its text at the bottom, level with its neighbours' text
                   !("src" in s) && "justify-end",
-                  hl ? "border-teal bg-teal text-white" : "border-line bg-white",
+                  hl ? "border-teal bg-teal text-white" : dark ? "border-deep bg-deep text-white" : "border-line bg-white",
                 )}
               >
                 {"src" in s && (
@@ -94,11 +96,11 @@ export function ProcessSteps() {
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {hl && (
-                      <span className="label-mono rounded-full border border-white px-3 py-1.5 text-[11px]">Free</span>
+                      <span className="label-mono rounded-full border border-white px-3 py-1.5">Free</span>
                     )}
                   </div>
                   <h3 className="mt-3.5 text-[26px] font-normal tracking-[-0.02em]">{s.title}</h3>
-                  <p className={cn("mt-2 text-[16px] leading-[1.5]", hl ? "text-[#E6F2EF]" : "text-soft")}>
+                  <p className={cn("mt-2 text-[16px] leading-[1.5]", hl ? "text-white" : dark ? "text-on-dark" : "text-soft")}>
                     {s.body}
                   </p>
                 </div>

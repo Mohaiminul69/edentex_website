@@ -8,7 +8,7 @@ import { MobileNav } from "./mobile-nav"
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur-[10px]">
+    <header className="sticky top-0 z-30 border-b border-line bg-white">
       <div className="container-site flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
         <Link href="/" aria-label="EdenTex Group home" className="shrink-0">
           <Image
@@ -26,7 +26,7 @@ export function SiteHeader() {
         <MainNav className="hidden md:flex" />
 
         <div className="hidden items-center gap-5 lg:flex">
-          <p className="label-mono hidden text-[11px] text-soft xl:block">{site.timezoneLabel}</p>
+          <p className="label-mono hidden text-soft xl:block">{site.timezoneLabel}</p>
           <Link href={site.quoteHref} className={buttonVariants({ size: "sm" })}>
             Request a quote <span aria-hidden="true">→</span>
           </Link>

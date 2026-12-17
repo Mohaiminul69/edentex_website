@@ -84,7 +84,7 @@ function ProductRow({ family: f }: { family: (typeof families)[number] }) {
             <Chip key={item}>{item}</Chip>
           ))}
         </div>
-        <p className="mt-5 font-medium text-teal underline-offset-4 group-hover:underline">
+        <p className="mt-5 font-medium whitespace-nowrap text-teal underline-offset-4 group-hover:underline">
           {f.cta} <span aria-hidden="true">→</span>
         </p>
       </div>

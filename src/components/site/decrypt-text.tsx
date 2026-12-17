@@ -4,8 +4,8 @@ import { useCallback, useEffect, useRef } from "react"
 import { useInView, useReducedMotion } from "motion/react"
 
 const CHARSET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+"
-const TICK_MS = 60 // how often scrambling letters change
-const TICKS_PER_LETTER = 4 // how long each letter scrambles before it settles
+const TICK_MS = 33 // how often scrambling letters change: 30 a second, never below 24
+const TICKS_PER_LETTER = 7 // how long each letter scrambles before it settles
 
 const randomChar = () => CHARSET[Math.floor(Math.random() * CHARSET.length)]
 

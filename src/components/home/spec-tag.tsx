@@ -35,15 +35,15 @@ export function SpecTag({ className }: { className?: string }) {
       />
 
       <div className="flex items-center justify-between">
-        <p className="label-mono text-[11px] text-teal">ETG · Spec tag</p>
-        <p className="label-mono text-[11px] text-soft">No. 001</p>
+        <p className="label-mono text-teal">ETG · Spec tag</p>
+        <p className="label-mono text-soft">No. 001</p>
       </div>
       <p className="mt-2.5 text-[30px] leading-[1.05] font-normal tracking-[-0.03em]">Your next order</p>
 
       <dl className="mt-[22px]">
         {specs.map((s) => (
           <div key={s.term} className="flex justify-between gap-3 border-t border-line py-[13px]">
-            <dt className="label-mono text-[11px] text-soft">{s.term}</dt>
+            <dt className="label-mono text-soft">{s.term}</dt>
             <dd className="text-right font-medium">{s.value}</dd>
           </div>
         ))}

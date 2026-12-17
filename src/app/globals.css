@@ -8,23 +8,29 @@
    EdenTex Group design tokens (HANDOFF.md · Version 3 · Teal)
    ------------------------------------------------------------------ */
 :root {
-  /* colour */
-  --teal: #2e7a77; /* the only accent */
-  --teal-dark: #1f5c59; /* teal text on sand backgrounds */
-  --mint: #bfe3da; /* accent on dark sections */
-  --teal-tint: #e3efeb; /* knit texture base, upload box */
-  --photo-slot: #d6e6e1; /* empty photo frames */
-  --ink: #141414; /* text, dark buttons */
-  --deep: #232327; /* dark sections */
-  --soft: #5a5a5e; /* secondary text */
-  --sand: #eae4d7; /* callout bands */
-  --on-sand: #3e3e42; /* body text on sand (from the mock-up) */
-  --grey: #f3f3f1; /* alternate sections, form fields */
-  --line: #e2e2df; /* hairlines on white */
-  --line-grey: #cfcfcb; /* dividers on grey */
-  --dline: #3c3c42; /* dividers on dark */
-  --on-dark: #d8d4d0; /* body text on dark */
-  --on-dark-label: #c9c5c1; /* labels on dark */
+  /* colour: every tinted shade has the brand teal's hue; only lightness and chroma change.
+     Blacks and dark greys are neutral (chroma 0): keep them black, never tint them green.
+     Exceptions: the callout bands (--sand) have their own colour, and WhatsApp green and the error red
+     carry meaning. */
+  --hue: 191.5;
+  --teal: oklch(0.528 0.074 var(--hue)); /* the only accent */
+  --teal-dark: oklch(0.435 0.062 var(--hue)); /* teal text on sand */
+  --mint: oklch(0.882 0.042 var(--hue)); /* accent on dark sections */
+  --teal-tint: oklch(0.947 0.014 var(--hue)); /* knit texture base, upload box */
+  --photo-slot: oklch(0.91 0.02 var(--hue)); /* empty photo frames */
+  --ink: oklch(0.19 0 0); /* text, dark buttons */
+  --deep: oklch(0.256 0 0); /* dark sections */
+  --soft: oklch(0.465 0 0); /* secondary text */
+  --sand: #d3deea; /* callout bands: washed denim blue, on trial. Original beige: #eae4d7 */
+  --on-sand: oklch(0.365 0 0); /* body text on sand */
+  --grey: oklch(0.966 0.005 var(--hue)); /* alternate sections, form fields */
+  --line: oklch(0.91 0.008 var(--hue)); /* hairlines on white */
+  --line-grey: oklch(0.85 0.012 var(--hue)); /* dividers on grey */
+  --dline: oklch(0.36 0 0); /* dividers on dark */
+  --on-dark: oklch(0.87 0.014 var(--hue)); /* body text on dark */
+  --on-dark-label: oklch(0.82 0.016 var(--hue)); /* labels on dark */
+  --shade: oklch(0.32 0.05 var(--hue)); /* shadows: teal-tinted, so they sit naturally on coloured backgrounds */
+  --shade-0: oklch(0.32 0.05 var(--hue) / 0); /* the same colour, fully faded */
   --whatsapp: #1a8f48;
   --whatsapp-ink: #1a7a3e; /* WhatsApp green for text links (from the mock-up) */
   --white: #ffffff;
@@ -75,6 +81,7 @@
   --color-soft: var(--soft);
   --color-sand: var(--sand);
   --color-on-sand: var(--on-sand);
+  --color-shade: var(--shade);
   --color-grey: var(--grey);
   --color-line: var(--line);
   --color-line-grey: var(--line-grey);
@@ -149,6 +156,12 @@
     outline: 3px solid var(--teal);
     outline-offset: 2px;
   }
+  /* Button text stays on one line */
+  button,
+  [role="tab"],
+  ::file-selector-button {
+    white-space: nowrap;
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -166,12 +179,12 @@
   }
 }
 
-/* Small uppercase label: JetBrains Mono 12px, +0.14em */
+/* Small uppercase label: JetBrains Mono 12px, +0.1em. Medium weight: thin strokes break up this small. */
 @utility label-mono {
   font-family: var(--font-mono-brand);
   font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -193,19 +206,19 @@
   background-color: var(--teal-tint);
   background-image: radial-gradient(
     ellipse 7px 10px at 50% 50%,
-    transparent 52%,
-    rgba(15, 59, 57, 0.16) 56%,
-    rgba(15, 59, 57, 0.16) 66%,
-    transparent 70%
+    oklch(0.32 0.05 var(--hue) / 0) 52%,
+    oklch(0.32 0.05 var(--hue) / 0.16) 56%,
+    oklch(0.32 0.05 var(--hue) / 0.16) 66%,
+    oklch(0.32 0.05 var(--hue) / 0) 70%
   );
   background-size: 16px 18px;
 }
 
 @utility woven {
-  background-color: #222226;
+  background-color: var(--deep);
   background-image:
-    repeating-linear-gradient(45deg, rgba(223, 236, 232, 0.12) 0 3px, transparent 3px 9px),
-    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.2) 0 2px, transparent 2px 9px);
+    repeating-linear-gradient(45deg, oklch(0.93 0 0 / 0.12) 0 3px, oklch(0.93 0 0 / 0) 3px 9px),
+    repeating-linear-gradient(-45deg, oklch(0 0 0 / 0.2) 0 2px, oklch(0 0 0 / 0) 2px 9px);
 }
 
 /* Standard section padding: 120px top and bottom (72px on phones) */

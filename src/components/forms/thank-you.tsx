@@ -18,7 +18,7 @@ export function ThankYou({ name, email, ref, className }: ThankYouProps) {
       role="status"
       className={cn("flex flex-col gap-3 rounded-card bg-white p-7 text-ink outline-none md:p-9", className)}
     >
-      <p className="label-mono text-[11px] text-teal">Inquiry sent</p>
+      <p className="label-mono text-teal">Inquiry sent</p>
       <p className="text-[32px] leading-[1.05] font-light tracking-[-0.03em] md:text-[40px]">
         Thank you{name ? `, ${name}` : ""}.
       </p>

@@ -29,7 +29,7 @@ export function SiteFooter() {
           </div>
 
           <nav aria-labelledby="footer-pages">
-            <p id="footer-pages" className="label-mono text-[11px] text-soft">
+            <p id="footer-pages" className="label-mono text-soft">
               Pages
             </p>
             <ul className="mt-4 grid gap-2.5 text-[16px] font-medium">
@@ -44,7 +44,7 @@ export function SiteFooter() {
           </nav>
 
           <div>
-            <p className="label-mono text-[11px] text-soft">Contact</p>
+            <p className="label-mono text-soft">Contact</p>
             <address className="mt-4 grid gap-2.5 text-[16px] not-italic">
               <a href={`mailto:${site.email}`} className={linkHover}>
                 {site.email}
@@ -59,8 +59,8 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-6">
-          <p className="label-mono text-[11px] text-soft">© 2026 EdenTex Group (ETG) · Photos: Unsplash, Pexels</p>
-          <p className="label-mono text-[11px] text-soft">{site.tagline}</p>
+          <p className="label-mono text-soft">© 2026 EdenTex Group (ETG) · Photos: Unsplash, Pexels</p>
+          <p className="label-mono text-soft">{site.tagline}</p>
         </div>
       </div>
     </footer>

@@ -24,13 +24,26 @@ export function FormField({ id, label, optional, hint, error, className, childre
       </Label>
       {children}
       {hint && !error && (
-        <p id={`${id}-hint`} className="text-[13px] text-soft">
+        <p id={`${id}-hint`} className="text-[14px] text-soft">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="text-[14px] text-destructive">
-          {error}
+        <p id={`${id}-error`} className="text-[15px] text-destructive">
+          <strong className="font-medium">Needs fixing.</strong> {error}
+        </p>
+      )}
+    </div>
+  )
+}
+
+/** Says in words, above the submit button, how many answers still block sending. */
+export function ErrorSummary({ count }: { count: number }) {
+  return (
+    <div role="alert" className="empty:hidden">
+      {count > 0 && (
+        <p className="rounded-field bg-[#FDF3F2] px-4 py-3 text-[15px] font-medium text-destructive">
+          Not sent yet. {count === 1 ? "1 answer needs" : `${count} answers need`} fixing before we can quote.
         </p>
       )}
     </div>

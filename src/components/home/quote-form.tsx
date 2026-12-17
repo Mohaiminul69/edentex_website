@@ -1,7 +1,7 @@
 "use client"
 
 import { sendInquiry } from "@/app/actions/inquiry"
-import { fieldA11y, FormField } from "@/components/forms/form-field"
+import { ErrorSummary, fieldA11y, FormField } from "@/components/forms/form-field"
 import { Honeypot } from "@/components/forms/honeypot"
 import { ThankYou } from "@/components/forms/thank-you"
 import { useQuoteForm } from "@/components/forms/use-quote-form"
@@ -32,7 +32,7 @@ export function QuoteForm() {
       aria-labelledby="quote-form-title"
       className="grid gap-[18px] rounded-card bg-white p-6 text-ink md:p-9"
     >
-      <p id="quote-form-title" className="label-mono text-[11px] text-teal">
+      <p id="quote-form-title" className="label-mono text-teal">
         Inquiry form
       </p>
 
@@ -72,6 +72,7 @@ export function QuoteForm() {
       </FormField>
 
       <Honeypot />
+      <ErrorSummary count={Object.keys(errors).length} />
 
       <Button type="submit" variant="teal" disabled={pending} className="mt-1">
         {pending ? "Sending…" : "Send inquiry"} <span aria-hidden="true">→</span>

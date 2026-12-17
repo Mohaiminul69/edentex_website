@@ -8,7 +8,7 @@ import { cn } from "cn"
  * Focus ring comes from the global :focus-visible rule (3px teal, 2px offset).
  */
 const buttonVariantsBase = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-transparent font-medium tracking-[0.01em] whitespace-nowrap transition-colors duration-200 select-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-full border border-ink/0 font-medium tracking-[0.01em] whitespace-nowrap transition-colors duration-200 select-none disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   {
     variants: {
       variant: {
@@ -18,12 +18,12 @@ const buttonVariantsBase = cva(
         teal: "bg-teal text-white hover:bg-teal-dark",
         /** Ink outline pill */
         outline:
-          "border-[1.5px] border-ink bg-transparent text-ink hover:bg-ink/[0.06]",
+          "border-[1.5px] border-ink bg-ink/0 text-ink hover:bg-ink/[0.06]",
         /** White pill for dark sections */
         light: "bg-white text-ink hover:bg-grey",
         /** White outline pill for dark sections */
         "outline-light":
-          "border-[1.5px] border-white bg-transparent text-white hover:bg-white/10",
+          "border-[1.5px] border-white bg-white/0 text-white hover:bg-white/10",
         /** WhatsApp green */
         whatsapp: "bg-whatsapp text-white hover:bg-[#157A3D]",
         ghost: "hover:bg-grey hover:text-ink aria-expanded:bg-grey",

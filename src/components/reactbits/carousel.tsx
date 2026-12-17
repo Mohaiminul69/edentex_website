@@ -88,13 +88,14 @@ type Engine = {
 };
 
 const ROOT =
-  'group/root relative flex max-w-full box-border flex-col items-center outline-none [-webkit-tap-highlight-color:transparent]';
+  // isolate: keeps the layers inside the carousel from rising above the sticky header
+  'group/root relative isolate flex max-w-full box-border flex-col items-center outline-none [-webkit-tap-highlight-color:rgb(0_0_0/0)]';
 const ROOT_BARE = `${ROOT} gap-5`;
 const ROOT_FRAMED = `${ROOT} gap-4`;
 const STAGE_BASE =
   'relative box-border flex flex-col items-center gap-3 self-stretch group-focus-visible/root:outline-2 group-focus-visible/root:outline-offset-4 group-focus-visible/root:outline-[var(--carousel-ink)]';
 const STAGE_PANEL =
-  'overflow-hidden p-2.5 [background:var(--carousel-frame)] [box-shadow:var(--carousel-frame-shadow)] backdrop-blur-[20px] backdrop-saturate-[1.6]';
+  'overflow-hidden p-2.5 [background:var(--carousel-frame)] [box-shadow:var(--carousel-frame-shadow)]';
 const STAGE = `${STAGE_BASE} rounded-[var(--carousel-radius)] [corner-shape:squircle]`;
 const STAGE_FRAME = `${STAGE_BASE} ${STAGE_PANEL} rounded-[calc(var(--carousel-radius)+10px)] [corner-shape:squircle]`;
 const STAGE_RING = `${STAGE_BASE} ${STAGE_PANEL} rounded-full`;
@@ -131,12 +132,12 @@ const CONTROLS = 'flex max-w-full items-center justify-center gap-3';
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--carousel-ink)]';
 const ARROW = `grid h-8 w-8 flex-none cursor-pointer place-items-center rounded-full border-none p-0 text-[var(--carousel-ink)] [background:var(--carousel-tile)] [box-shadow:inset_0_0_0_1px_var(--carousel-tile-edge),inset_0_1px_0_var(--carousel-tile-highlight),var(--carousel-tile-shadow)] transition-[opacity,filter,transform] duration-200 disabled:cursor-default disabled:opacity-35 enabled:hover:[filter:var(--carousel-hover)] enabled:active:scale-[0.92] enabled:active:duration-0 enabled:active:[filter:var(--carousel-press)] ${FOCUS}`;
 const DOTS = 'flex items-center';
-const DOT = `group/dot grid h-5 w-5 cursor-pointer place-items-center rounded-full border-none bg-transparent p-0 ${FOCUS}`;
+const DOT = `group/dot grid h-5 w-5 cursor-pointer place-items-center rounded-full border-none bg-white/0 p-0 ${FOCUS}`;
 const DOT_MARK_BASE = 'h-2 w-2 rounded-full transition-[background-color,transform] duration-200';
 const DOT_MARK = `${DOT_MARK_BASE} bg-[var(--carousel-faint)] group-hover/dot:bg-[var(--carousel-soft)]`;
 const DOT_MARK_ACTIVE = `${DOT_MARK_BASE} scale-[1.2] bg-[var(--carousel-ink)]`;
 const BARS = 'flex min-w-0 flex-1 gap-1.5';
-const BAR = `group/bar flex h-5 flex-1 cursor-pointer items-center border-none bg-transparent p-0 ${FOCUS}`;
+const BAR = `group/bar flex h-5 flex-1 cursor-pointer items-center border-none bg-white/0 p-0 ${FOCUS}`;
 const BAR_TRACK =
   'relative h-[3px] w-full overflow-hidden rounded-[3px] bg-[var(--carousel-faint)] transition-colors duration-200 group-hover/bar:bg-[var(--carousel-soft)]';
 const BAR_FILL = 'absolute inset-0 origin-left bg-[var(--carousel-ink)]';
@@ -147,16 +148,16 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 
 const THEMES: Record<string, Record<string, string>> = {
   dark: {
-    '--carousel-frame': 'rgba(38, 35, 46, 0.66)',
+    '--carousel-frame': 'oklch(0.28 0.02 var(--hue))',
     '--carousel-frame-edge': 'rgba(255, 255, 255, 0.08)',
     '--carousel-frame-highlight': 'rgba(255, 255, 255, 0.07)',
-    '--carousel-frame-shadow': '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
-    '--carousel-tile': 'linear-gradient(180deg, #3a3644 0%, #27242f 100%)',
+    '--carousel-frame-shadow': '0 22px 44px -20px oklch(0.12 0.02 var(--hue) / 0.8), 0 6px 16px -8px oklch(0.12 0.02 var(--hue) / 0.5)',
+    '--carousel-tile': 'linear-gradient(180deg, oklch(0.35 0.022 var(--hue)) 0%, oklch(0.27 0.02 var(--hue)) 100%)',
     '--carousel-tile-edge': 'rgba(255, 255, 255, 0.07)',
     '--carousel-tile-highlight': 'rgba(255, 255, 255, 0.12)',
-    '--carousel-tile-shadow': '0 4px 10px -4px rgba(0, 0, 0, 0.7)',
-    '--carousel-ink': '#f4f4f5',
-    '--carousel-muted': 'rgba(244, 244, 245, 0.6)',
+    '--carousel-tile-shadow': '0 4px 10px -4px oklch(0.12 0.02 var(--hue) / 0.7)',
+    '--carousel-ink': 'var(--grey)',
+    '--carousel-muted': 'var(--on-dark-label)',
     '--carousel-faint': 'rgba(255, 255, 255, 0.22)',
     '--carousel-soft': 'rgba(255, 255, 255, 0.42)',
     '--carousel-badge': 'rgba(255, 255, 255, 0.08)',
@@ -164,19 +165,19 @@ const THEMES: Record<string, Record<string, string>> = {
     '--carousel-press': 'brightness(0.8)'
   },
   light: {
-    '--carousel-frame': 'rgba(240, 240, 243, 0.8)',
-    '--carousel-frame-edge': 'rgba(24, 24, 27, 0.07)',
+    '--carousel-frame': 'oklch(0.95 0.006 var(--hue))',
+    '--carousel-frame-edge': 'oklch(0.32 0.05 var(--hue) / 0.07)',
     '--carousel-frame-highlight': 'rgba(255, 255, 255, 0.95)',
-    '--carousel-frame-shadow': '0 22px 44px -22px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16)',
-    '--carousel-tile': 'linear-gradient(180deg, #ffffff 0%, #f6f6f8 100%)',
-    '--carousel-tile-edge': 'rgba(24, 24, 27, 0.08)',
+    '--carousel-frame-shadow': '0 22px 44px -22px oklch(0.32 0.05 var(--hue) / 0.3), 0 6px 16px -10px oklch(0.32 0.05 var(--hue) / 0.16)',
+    '--carousel-tile': 'linear-gradient(180deg, #ffffff 0%, oklch(0.973 0.004 var(--hue)) 100%)',
+    '--carousel-tile-edge': 'oklch(0.32 0.05 var(--hue) / 0.08)',
     '--carousel-tile-highlight': 'rgba(255, 255, 255, 1)',
-    '--carousel-tile-shadow': '0 4px 10px -5px rgba(24, 24, 27, 0.25)',
-    '--carousel-ink': '#27272a',
-    '--carousel-muted': 'rgba(39, 39, 42, 0.6)',
-    '--carousel-faint': 'rgba(24, 24, 27, 0.16)',
-    '--carousel-soft': 'rgba(24, 24, 27, 0.34)',
-    '--carousel-badge': 'rgba(24, 24, 27, 0.05)',
+    '--carousel-tile-shadow': '0 4px 10px -5px oklch(0.32 0.05 var(--hue) / 0.25)',
+    '--carousel-ink': 'var(--ink)',
+    '--carousel-muted': 'var(--soft)',
+    '--carousel-faint': 'oklch(0.32 0.05 var(--hue) / 0.16)',
+    '--carousel-soft': 'oklch(0.32 0.05 var(--hue) / 0.34)',
+    '--carousel-badge': 'oklch(0.32 0.05 var(--hue) / 0.05)',
     '--carousel-hover': 'brightness(0.97)',
     '--carousel-press': 'brightness(0.92)'
   }

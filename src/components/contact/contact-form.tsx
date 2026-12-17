@@ -3,7 +3,7 @@
 import { cn } from "cn"
 
 import { sendQuoteRequest } from "@/app/actions/inquiry"
-import { fieldA11y, FormField } from "@/components/forms/form-field"
+import { ErrorSummary, fieldA11y, FormField } from "@/components/forms/form-field"
 import { Honeypot } from "@/components/forms/honeypot"
 import { ThankYou } from "@/components/forms/thank-you"
 import { useQuoteForm } from "@/components/forms/use-quote-form"
@@ -39,7 +39,7 @@ function validate(formData: FormData) {
   return validateContactRequest(values, file && { name: file.name, size: file.size })
 }
 
-const card = "rounded-card bg-white shadow-[0_30px_60px_-30px_rgba(15,59,57,0.35)]"
+const card = "rounded-card bg-white shadow-[0_30px_60px_-30px_color-mix(in_oklch,var(--shade)_38%,var(--shade-0))]"
 
 /** The full quote request form on /contact, with an optional attachment. */
 export function ContactForm() {
@@ -61,7 +61,7 @@ export function ContactForm() {
       className={cn(card, "grid gap-5 p-6 text-ink md:p-11")}
     >
       <div>
-        <p className="label-mono text-[11px] text-teal">Inquiry form</p>
+        <p className="label-mono text-teal">Inquiry form</p>
         <h2 id="contact-form-title" className="mt-2.5 text-[34px] font-light tracking-[-0.03em] md:text-[40px]">
           Request a quote
         </h2>
@@ -154,6 +154,7 @@ export function ContactForm() {
       </FormField>
 
       <Honeypot />
+      <ErrorSummary count={Object.keys(errors).length} />
 
       <Button type="submit" variant="teal" disabled={pending} className="mt-1">
         {pending ? "Sending…" : "Send my request"} <span aria-hidden="true">→</span>

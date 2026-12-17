@@ -36,7 +36,7 @@ export function WhoWeAre() {
         <dl className="grid grid-cols-1 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-2">
           {facts.map((f) => (
             <div key={f.term} className="bg-white p-[26px]">
-              <dt className="label-mono text-[11px] text-soft">{f.term}</dt>
+              <dt className="label-mono text-soft">{f.term}</dt>
               <dd className="mt-2.5 text-[36px] leading-none font-light tracking-[-0.03em] md:text-[40px]">
                 {f.value}
               </dd>

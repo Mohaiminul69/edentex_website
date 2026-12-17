@@ -61,13 +61,13 @@ export function QuoteSection() {
           <dl className="mt-11 grid border-t border-dline sm:grid-cols-2">
             {contacts.map((c, i) => (
               <div key={c.term} className={cellClasses(i)}>
-                <dt className="label-mono text-[11px] text-on-dark-label">{c.term}</dt>
+                <dt className="label-mono text-on-dark-label">{c.term}</dt>
                 <dd
                   className={cn(
                     "mt-1.5",
                     c.strong
                       ? "font-medium [&_a]:transition-colors [&_a]:duration-200 [&_a:hover]:text-mint"
-                      : "leading-[1.4] text-[#E8E5E2]"
+                      : "leading-[1.4] text-on-dark"
                   )}
                 >
                   {c.value}

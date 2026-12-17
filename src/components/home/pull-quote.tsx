@@ -17,9 +17,11 @@ export function PullQuote() {
             What a buying house does
           </h2>
           <blockquote className="mt-7 text-[40px] leading-[1.04] font-light tracking-[-0.035em] md:text-[56px] lg:text-[64px]">
-            <p>
-              “We don&apos;t own factories,{" "}
-              <span className="serif-accent text-teal-dark">and we say so up front.</span>”
+            {/* Both quote marks hang outside, so the words line up with the text around them */}
+            <p className="relative">
+              <span className="absolute right-full">“</span>We don&apos;t own factories,{" "}
+              <span className="serif-accent text-teal-dark">and we say so up front.</span>
+              <span className="absolute">”</span>
             </p>
           </blockquote>
         </div>
