@@ -10,7 +10,7 @@ import { site } from "@/lib/site"
  */
 export function CtaBand() {
   return (
-    <section aria-labelledby="cta-title" className="bg-deep py-[72px] text-white md:py-24">
+    <section aria-labelledby="cta-title" className="section-y bg-deep text-white">
       <div className="container-site flex flex-wrap items-end justify-between gap-10">
         <div>
           <p className="label-mono text-mint">Request a quote</p>

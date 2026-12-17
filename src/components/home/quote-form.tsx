@@ -36,7 +36,7 @@ export function QuoteForm() {
         Inquiry form
       </p>
 
-      <div className="grid gap-[14px] sm:grid-cols-2">
+      <div className="grid gap-x-[14px] gap-y-[18px] sm:grid-cols-2">
         <FormField id="q-name" label="Your name" error={errors.name}>
           <Input {...fieldA11y("q-name", errors.name)} name="name" type="text" autoComplete="name" required defaultValue={values?.name} />
         </FormField>
@@ -49,7 +49,7 @@ export function QuoteForm() {
         <Input {...fieldA11y("q-email", errors.email)} name="email" type="email" autoComplete="email" inputMode="email" required defaultValue={values?.email} />
       </FormField>
 
-      <div className="grid gap-[14px] sm:grid-cols-2">
+      <div className="grid gap-x-[14px] gap-y-[18px] sm:grid-cols-2">
         <FormField id="q-product" label="Product" error={errors.product}>
           <NativeSelect {...fieldA11y("q-product", errors.product)} name="product" required defaultValue={values?.product ?? ""}>
             <NativeSelectOption value="" disabled>

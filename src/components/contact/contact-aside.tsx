@@ -15,7 +15,7 @@ export function ContactAside() {
   return (
     <div className="grid gap-5">
       {/* Prefer to chat? */}
-      <section aria-labelledby="chat-title" className="rounded-card bg-deep p-7 text-white md:p-8">
+      <section aria-labelledby="chat-title" className="rounded-card bg-deep p-6 text-white md:p-8">
         <h2 id="chat-title" className="label-mono text-mint">
           Prefer to chat?
         </h2>
@@ -28,7 +28,7 @@ export function ContactAside() {
       </section>
 
       {/* Contact details */}
-      <section aria-labelledby="details-title" className="rounded-card border border-line bg-white p-7 md:p-8">
+      <section aria-labelledby="details-title" className="rounded-card border border-line bg-white p-6 md:p-8">
         <h2 id="details-title" className="label-mono text-teal">
           Contact details
         </h2>
@@ -53,7 +53,7 @@ export function ContactAside() {
       </section>
 
       {/* What helps us quote fast */}
-      <section aria-labelledby="tips-title" className="rounded-card bg-sand p-7 md:p-8">
+      <section aria-labelledby="tips-title" className="rounded-card bg-sand p-6 md:p-8">
         <h2 id="tips-title" className="label-mono text-teal-dark">
           What helps us quote fast
         </h2>

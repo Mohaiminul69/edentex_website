@@ -67,7 +67,7 @@ export function ProcessSteps() {
           intro="About 90 days from approved sample to shipment, followed by our team in Bangladesh at every step."
         />
 
-        <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
           {steps.map((s, i) => {
             const hl = "highlight" in s
             const dark = "dark" in s
@@ -75,7 +75,7 @@ export function ProcessSteps() {
               <li
                 key={s.title}
                 className={cn(
-                  "flex flex-col gap-[22px] rounded-card border px-4 pt-4 pb-7",
+                  "flex flex-col gap-[22px] rounded-card border px-4 pt-4 pb-6 md:pb-7",
                   // A step without a photo sits its text at the bottom, level with its neighbours' text
                   !("src" in s) && "justify-end",
                   hl ? "border-teal bg-teal text-white" : dark ? "border-deep bg-deep text-white" : "border-line bg-white",
@@ -90,7 +90,7 @@ export function ProcessSteps() {
                     sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
                   />
                 )}
-                <div className="px-3">
+                <div className="px-2 md:px-3">
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[56px] leading-none font-light tracking-[-0.04em]">
                       {String(i + 1).padStart(2, "0")}

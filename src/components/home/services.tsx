@@ -44,7 +44,7 @@ export function Services() {
             }
           />
 
-          <div className="mt-11 rounded-card bg-white p-8">
+          <div className="mt-11 rounded-card bg-white p-6 md:p-8">
             <p className="label-mono text-soft">First sample in</p>
             <p className="mt-1.5 text-[96px] leading-[0.85] font-light tracking-[-0.05em] md:text-[128px]">
               5–7

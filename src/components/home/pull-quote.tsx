@@ -9,7 +9,7 @@ const roles = [
 /** Sand callout band: "What a buying house does". */
 export function PullQuote() {
   return (
-    <section aria-labelledby="buying-house-title" className="bg-sand py-[72px] md:py-[110px]">
+    <section aria-labelledby="buying-house-title" className="section-y bg-sand">
       <div className="container-site grid items-end gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-[72px]">
         <div>
           {/* Small text on sand uses teal-dark for contrast (HANDOFF.md) */}

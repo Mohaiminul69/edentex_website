@@ -45,7 +45,7 @@ export function RangeCarousel({
           alt={p.alt}
           fill
           draggable={false}
-          sizes="(min-width: 1280px) 200px, (min-width: 768px) 160px, 300px"
+          sizes="(min-width: 1280px) 200px, (min-width: 768px) 160px, (min-width: 460px) 400px, calc(100vw - 60px)"
           className="pointer-events-none object-cover"
         />
       ))
@@ -55,7 +55,7 @@ export function RangeCarousel({
     <Carousel
       items={items}
       label={`${label} photos`}
-      baseWidth={320}
+      baseWidth="100%"
       aspectRatio={1}
       effect="tilt"
       indicator="dots"

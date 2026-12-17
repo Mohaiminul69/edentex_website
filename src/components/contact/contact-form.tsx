@@ -47,7 +47,7 @@ export function ContactForm() {
     useQuoteForm({ action: sendQuoteRequest, validate, fieldOrder })
 
   if (state.status === "success") {
-    return <ThankYou ref={thanksRef} name={state.name} email={state.email} className={cn(card, "md:p-11")} />
+    return <ThankYou ref={thanksRef} name={state.name} email={state.email} className={cn(card, "md:p-8 lg:p-11")} />
   }
 
   return (
@@ -58,17 +58,17 @@ export function ContactForm() {
       onChange={onChange}
       noValidate
       aria-labelledby="contact-form-title"
-      className={cn(card, "grid gap-5 p-6 text-ink md:p-11")}
+      className={cn(card, "grid gap-5 p-6 text-ink md:p-8 lg:p-11")}
     >
-      <div>
+      <div className="mb-2">
         <p className="label-mono text-teal">Inquiry form</p>
         <h2 id="contact-form-title" className="mt-2.5 text-[34px] font-light tracking-[-0.03em] md:text-[40px]">
           Request a quote
         </h2>
-        <p className="mt-1.5 text-soft">A rough sketch or reference photo is enough for an initial quote.</p>
+        <p className="mt-1.5 leading-[1.45] text-soft">A rough sketch or reference photo is enough for an initial quote.</p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
         <FormField id="c-name" label="Your name" error={errors.name}>
           <Input {...fieldA11y("c-name", errors.name)} name="name" type="text" autoComplete="name" required defaultValue={values?.name} />
         </FormField>
@@ -81,7 +81,7 @@ export function ContactForm() {
         <Input {...fieldA11y("c-email", errors.email)} name="email" type="email" autoComplete="email" inputMode="email" required defaultValue={values?.email} />
       </FormField>
 
-      <div className="grid items-start gap-4 sm:grid-cols-2">
+      <div className="grid items-start gap-x-4 gap-y-5 sm:grid-cols-2">
         <FormField id="c-product" label="Product" error={errors.product}>
           <NativeSelect {...fieldA11y("c-product", errors.product)} name="product" required defaultValue={values?.product ?? ""}>
             <NativeSelectOption value="" disabled>
@@ -113,7 +113,7 @@ export function ContactForm() {
         </FormField>
       </div>
 
-      <div className="grid items-start gap-4 sm:grid-cols-2">
+      <div className="grid items-start gap-x-4 gap-y-5 sm:grid-cols-2">
         <FormField id="c-price" label="Target price (USD per piece)" optional error={errors.targetPrice}>
           <Input {...fieldA11y("c-price", errors.targetPrice)} name="targetPrice" type="text" inputMode="decimal" placeholder="e.g. 3.50" defaultValue={values?.targetPrice} />
         </FormField>
@@ -159,7 +159,7 @@ export function ContactForm() {
       <Button type="submit" variant="teal" disabled={pending} className="mt-1">
         {pending ? "Sending…" : "Send my request"} <span aria-hidden="true">→</span>
       </Button>
-      <p className="text-center text-[14px] text-soft">
+      <p className="text-center text-[14px] leading-[1.45] text-soft">
         We reply by email. Your designs stay private: we sign an NDA on request.
       </p>
     </form>

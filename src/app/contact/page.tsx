@@ -27,11 +27,10 @@ export default function ContactPage() {
         }
         lead="Even a rough sketch or reference photo is enough for an initial quote."
         actions={null}
-        className="md:pb-14"
       />
 
-      <section id="quote" aria-label="Quote request" className="knit scroll-mt-[84px] pt-12 pb-[72px] md:pt-20 md:pb-[110px]">
-        <div className="container-site grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+      <section id="quote" aria-label="Quote request" className="knit scroll-mt-[84px] py-14 md:py-20">
+        <div className="container-site grid items-start gap-5 lg:gap-8 lg:grid-cols-[1.25fr_0.75fr]">
           <ContactForm />
           <ContactAside />
         </div>

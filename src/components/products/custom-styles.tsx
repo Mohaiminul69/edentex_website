@@ -6,7 +6,7 @@ import { site } from "@/lib/site"
 /** Products sand callout: "Don't see your style? Tell us anyway." */
 export function CustomStyles() {
   return (
-    <section aria-labelledby="custom-styles-title" className="bg-sand py-[72px] md:py-[100px]">
+    <section aria-labelledby="custom-styles-title" className="section-y bg-sand">
       <div className="container-site grid items-end gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-[72px]">
         <div>
           {/* Small text on sand uses teal-dark for contrast (HANDOFF.md) */}

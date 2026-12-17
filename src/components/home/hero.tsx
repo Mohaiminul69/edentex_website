@@ -8,11 +8,11 @@ import { SwingTag } from "./swing-tag"
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="pt-12 md:pt-[88px]">
+    <section aria-labelledby="hero-title" className="pt-12 md:pt-20">
       <div className="container-site">
         <EyebrowRule label="Apparel buying house · Est. 2013" meta="Knit & woven · Europe · UK · USA" />
 
-        <div className="mt-11 grid items-center gap-14 pb-[72px] lg:grid-cols-[1.2fr_0.95fr]">
+        <div className="mt-11 grid items-center gap-14 pb-14 md:pb-[72px] lg:grid-cols-[1.2fr_0.95fr]">
           {/* Copy */}
           <div className="motion-safe:animate-fade-up">
             <h1
@@ -48,27 +48,27 @@ export function Hero() {
 }
 
 /*
- * On desktop (lg+) the pieces are absolutely placed in a 620px box, as in the mock-up.
+ * On desktop (lg+) the pieces are absolutely placed in a 570px box, as in the mock-up.
  * Below lg the tag and note flow in order (tag, then note overlapping its corner),
  * so nothing overflows on narrow screens.
  */
 function HeroArt() {
   return (
-    <div className="relative w-full max-w-[520px] pt-[90px] pb-6 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] lg:h-[620px] lg:max-w-none lg:p-0">
+    <div className="relative w-full max-w-[520px] pt-[90px] pb-6 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] lg:h-[570px] lg:max-w-none lg:p-0">
       <div aria-hidden="true" className="knit absolute rounded-card top-2.5 right-0 bottom-0 w-[84%] lg:bottom-auto lg:h-[560px]" />
-      <p className="label-mono absolute top-6 right-[18px] text-soft">
+      <p className="label-mono absolute top-6 right-[18px] text-right text-soft max-sm:w-[132px] lg:max-xl:w-[132px]">
         Swatch · cotton single jersey
       </p>
 
       {/* Spec tag hanging from its dashed thread (SwingTag draws the thread) */}
       <SwingTag
-        className="relative w-[min(360px,88%)] lg:absolute lg:top-[90px] lg:left-0 lg:w-[360px]"
-        threadClassName="absolute -top-2 left-[min(160px,40%)]"
+        className="relative ml-3.5 w-[min(360px,88%)] lg:absolute lg:ml-0 lg:top-[90px] lg:left-0 lg:w-[360px]"
+        threadClassName="absolute -top-2 left-[calc(min(160px,40%)+14px)] lg:left-[min(160px,40%)]"
       >
         <SpecTag />
       </SwingTag>
 
-      <div className="relative z-10 -mt-16 ml-auto w-[250px] rounded-small bg-deep px-6 py-[22px] text-white sm:mr-6 lg:absolute lg:right-6 lg:bottom-14 lg:m-0">
+      <div className="relative z-10 -mt-16 ml-auto w-[250px] rounded-small bg-deep px-6 py-[22px] text-white sm:mr-6 lg:absolute lg:right-6 lg:bottom-1.5 lg:m-0">
         <p className="label-mono text-mint">Free samples</p>
         <p className="mt-1.5 text-xl leading-[1.25] font-medium tracking-[-0.02em]">
           2 pieces per style. We pay the courier too.

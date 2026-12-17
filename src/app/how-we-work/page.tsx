@@ -35,7 +35,7 @@ export default function HowWeWorkPage() {
       <ProcessSteps />
       <WorkingWithUs />
       <Compliance
-        className="py-[72px] md:py-[110px]"
+        className="section-y"
         footnote="These marks relate to our partner factories, not to ETG itself. Audit and certificate documents are specific to each factory: ask us and we will confirm the current status, scope and expiry for the factory we propose for your order."
       />
       <CtaBand />

@@ -35,14 +35,14 @@ export function Process() {
           intro="About 90 days from approved sample to shipment, followed by our team in Bangladesh at every step."
         />
 
-        <ol className="mt-12 grid gap-4 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
           {steps.map((step, i) => {
             const tone = toneClasses[step.tone ?? "default"]
             return (
               <li
                 key={step.title}
                 className={cn(
-                  "flex min-h-[200px] flex-col justify-between gap-8 rounded-card p-8 md:min-h-[230px]",
+                  "flex min-h-[200px] flex-col justify-between gap-8 rounded-card p-6 md:min-h-[230px] md:p-8",
                   tone.card
                 )}
               >

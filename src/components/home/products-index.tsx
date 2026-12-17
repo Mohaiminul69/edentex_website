@@ -67,15 +67,15 @@ function ProductRow({ family: f }: { family: (typeof families)[number] }) {
   return (
     <Link
       href="#quote"
-      className="group grid items-center gap-x-10 gap-y-5 py-8 md:grid-cols-[1fr_220px] md:py-10 lg:grid-cols-[120px_1.2fr_1.3fr_240px]"
+      className="group grid items-center gap-x-10 gap-y-5 py-8 md:grid-cols-[1fr_220px] md:py-10 lg:grid-cols-[120px_1.2fr_1.3fr_240px] xl:grid-cols-[150px_1.2fr_1.3fr_240px]"
     >
       <p className="label-mono text-soft">{f.code}</p>
 
       <div>
-        <h3 className="text-[56px] leading-[0.95] font-light tracking-[-0.045em] transition-colors duration-200 group-hover:text-teal md:text-[72px] lg:text-[88px]">
+        <h3 className="text-[56px] leading-[0.95] font-light tracking-[-0.045em] transition-colors duration-200 group-hover:text-teal md:text-[72px] xl:text-[88px]">
           {f.name}
         </h3>
-        <p className="mt-2.5 text-[18px] text-soft">{f.description}</p>
+        <p className="mt-2.5 text-[18px] leading-[1.45] text-soft">{f.description}</p>
       </div>
 
       <div>

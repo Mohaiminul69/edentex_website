@@ -38,7 +38,7 @@ export function Compliance({ description, footnote, topRule, className }: Compli
             >
               Factories that hold the audits your buyers ask for.
             </h2>
-            {description && <p className="mt-3.5 text-[16px] text-soft">{description}</p>}
+            {description && <p className="mt-3.5 text-[16px] leading-[1.55] text-soft">{description}</p>}
           </div>
 
           {/* 1px gaps over a line-coloured background draw the dividers at any column count */}

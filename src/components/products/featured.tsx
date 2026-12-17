@@ -47,7 +47,7 @@ export function Featured() {
           intro="Drop your own product photos into the frames below."
         />
 
-        <ul className="mt-12 grid gap-x-6 gap-y-12 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-12 grid gap-x-6 gap-y-12 md:mt-16 md:grid-cols-3">
           {featured.map((f) => (
             <li key={f.title} className="flex flex-col gap-[22px]">
               <PhotoSlot
@@ -56,11 +56,11 @@ export function Featured() {
                 alt={"alt" in f ? f.alt : undefined}
                 position={"position" in f ? f.position : undefined}
                 ratio="4 / 3"
-                sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw"
+                sizes="(min-width: 1024px) 384px, (min-width: 768px) 33vw, 100vw"
               />
               <div>
                 <p className="label-mono text-teal">{f.code}</p>
-                <h3 className="mt-2.5 text-[30px] font-light tracking-[-0.03em] md:text-[34px]">
+                <h3 className="mt-2.5 text-[30px] leading-[1.15] font-light tracking-[-0.03em] md:text-[26px] lg:text-[34px]">
                   {f.title}
                 </h3>
                 <p className="mt-2 text-[17px] leading-normal text-soft">{f.body}</p>

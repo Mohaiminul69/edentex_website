@@ -28,7 +28,7 @@ const parties = [
 /** How we work "What a buying house does": statement + four linked cards (you → ETG → factories → delivered). */
 export function OneCompany() {
   return (
-    <section aria-labelledby="one-company-title" className="bg-sand py-[72px] md:py-[110px]">
+    <section aria-labelledby="one-company-title" className="section-y bg-sand">
       <div className="container-site">
         <p className="label-mono text-teal-dark">What a buying house does</p>
         <h2
@@ -38,13 +38,13 @@ export function OneCompany() {
           You deal with one company, <span className="serif-accent text-teal-dark">not six.</span>
         </h2>
 
-        <ol className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-[1fr_40px_1fr_40px_1fr_40px_1fr] lg:gap-0">
+        <ol className="mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-[1fr_40px_1fr_40px_1fr_40px_1fr] lg:gap-0">
           {parties.map((p, i) => (
             <Fragment key={p.title}>
               {i > 0 && <Connector />}
               <li
                 className={cn(
-                  "flex min-h-[240px] flex-col justify-between gap-6 rounded-card p-[30px]",
+                  "flex min-h-[240px] flex-col justify-between gap-6 rounded-card p-6 md:p-[30px]",
                   p.card,
                 )}
               >

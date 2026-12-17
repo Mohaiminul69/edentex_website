@@ -17,7 +17,7 @@ type SpecLedgerProps = {
 
 /*
  * Cell borders and padding per breakpoint:
- *   phone   1 column  → hairline between rows
+ *   phone   2 × 3     → divider between columns, hairlines between rows
  *   md      3 × 2     → dividers between columns, hairline between the two rows
  *   lg      6 across  → dividers between columns only
  */
@@ -26,15 +26,17 @@ function cellClasses(i: number, count: number) {
   const last = i === count - 1
   return cn(
     "py-6 md:pt-8 md:pb-9",
-    i > 0 && "border-t border-dline",
+    "border-dline",
+    i > 1 && "border-t",
+    i % 2 === 0 ? "border-r pr-4" : "pl-4",
     // md: 3 × 2
     i < 3 && "md:border-t-0",
-    col !== 2 && "md:border-r md:border-dline",
-    col === 0 ? "md:pr-5" : col === 1 ? "md:px-5" : "md:pl-5",
+    col !== 2 ? "md:border-r" : "md:border-r-0",
+    col === 0 ? "md:pr-5 md:pl-0" : col === 1 ? "md:px-5" : "md:pr-0 md:pl-5",
     // lg: all in one row
     "lg:border-t-0",
     i === 0 ? "lg:pr-5 lg:pl-0" : last ? "lg:pr-0 lg:pl-5" : "lg:px-5",
-    last ? "lg:border-r-0" : "lg:border-r lg:border-dline"
+    last ? "lg:border-r-0" : "lg:border-r"
   )
 }
 
@@ -48,7 +50,7 @@ export function SpecLedger({ label, number, stats, ariaLabel = "Order terms" }: 
           <p className="label-mono text-on-dark-label">{number}</p>
         </div>
 
-        <dl className="grid md:grid-cols-3 lg:grid-cols-6">
+        <dl className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
           {stats.map((s, i) => (
             <div key={s.term} className={cellClasses(i, stats.length)}>
               <dt className="label-mono text-on-dark-label">{s.term}</dt>
