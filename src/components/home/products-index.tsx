@@ -1,8 +1,7 @@
-import Image from "next/image"
 import Link from "next/link"
-import { cn } from "cn"
 
 import { Chip } from "@/components/site/chip"
+import { PhotoSlot } from "@/components/site/photo-slot"
 import { Accent, SectionHeading } from "@/components/site/section-heading"
 import { cloudinary } from "@/lib/photos"
 
@@ -13,8 +12,8 @@ const families = [
     description: "Cotton jersey, loop knit, piqué, fleece.",
     items: ["T-shirts", "Polos", "Joggers", "Hoodies", "Kidswear", "Sleepwear"],
     cta: "Quote a knit style",
-    texture: "knit",
     photo: cloudinary("tshirts-rail"),
+    alt: "T-shirts in many colours hanging on a rail",
   },
   {
     code: "B · 260–425 GSM",
@@ -22,8 +21,8 @@ const families = [
     description: "Denim, twill and canvas, cut and sewn to your pattern.",
     items: ["Denim", "Twill trousers", "Jackets", "Workwear"],
     cta: "Quote a woven style",
-    texture: "woven",
-    photo: cloudinary("denim-stack"),
+    photo: cloudinary("denim-fabric"),
+    alt: "Close-up of blue denim fabric",
   },
 ] as const
 
@@ -59,9 +58,9 @@ export function ProductsIndex() {
 
 /*
  * Layout per breakpoint:
- *   phone  one column: code, name, chips, swatch
- *   md     text on the left, swatch on the right
- *   lg     4 columns as in the mock-up: code | name | chips | swatch
+ *   phone  one column: code, name, chips, photo
+ *   md     text on the left, photo on the right
+ *   lg     4 columns as in the mock-up: code | name | chips | photo
  */
 function ProductRow({ family: f }: { family: (typeof families)[number] }) {
   return (
@@ -89,23 +88,16 @@ function ProductRow({ family: f }: { family: (typeof families)[number] }) {
         </p>
       </div>
 
-      {/* Unsplash stock photo (mood, not ETG products) over the fabric texture, which shows while it loads.
-          Decorative: the link text already names the product. */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          f.texture,
-          "relative h-40 overflow-hidden rounded-small md:col-start-2 md:row-span-3 md:row-start-1 md:h-[200px] lg:col-start-4 lg:row-span-1"
-        )}
-      >
-        <Image
-          src={f.photo}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 240px, (min-width: 768px) 220px, 92vw"
-          className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-        />
-      </div>
+      {/* Unsplash stock photos (mood, not ETG products). Both rows share this 4:3 frame; the grey
+          and the hairline keep its edge visible even if a photo has a white background. */}
+      <PhotoSlot
+        label={`${f.name} photo`}
+        src={f.photo}
+        alt={f.alt}
+        ratio="4 / 3"
+        sizes="(min-width: 1024px) 240px, (min-width: 768px) 220px, calc(100vw - 40px)"
+        className="border border-line bg-grey md:col-start-2 md:row-span-3 md:row-start-1 lg:col-start-4 lg:row-span-1 [&_img]:transition-transform [&_img]:duration-500 group-hover:[&_img]:scale-[1.04]"
+      />
     </Link>
   )
 }
