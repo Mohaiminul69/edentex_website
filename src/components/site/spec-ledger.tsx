@@ -46,14 +46,14 @@ export function SpecLedger({ label, number, stats, ariaLabel = "Order terms" }: 
     <section aria-label={ariaLabel} className="woven text-white">
       <div className="container-site">
         <div className="flex items-center justify-between border-b border-dline py-[22px]">
-          <p className="label-mono text-mint">{label}</p>
+          <p className="label-mono text-mint">{label}</p>{" "}
           <p className="label-mono text-on-dark-label">{number}</p>
         </div>
 
         <dl className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
           {stats.map((s, i) => (
             <div key={s.term} className={cellClasses(i, stats.length)}>
-              <dt className="label-mono text-on-dark-label">{s.term}</dt>
+              <dt className="label-mono text-on-dark-label">{s.term}</dt>{" "}
               <dd className="trim-caps mt-[22px] text-[40px] font-light tracking-[-0.03em]">
                 {/* Numbers count up; words such as "AQL" decrypt */}
                 {/\d/.test(s.value) ? (
@@ -61,7 +61,7 @@ export function SpecLedger({ label, number, stats, ariaLabel = "Order terms" }: 
                 ) : (
                   <DecryptText value={s.value} delay={i * 0.08} />
                 )}
-              </dd>
+              </dd>{" "}
               <dd className="mt-[13px] text-[15px] text-on-dark">{s.note}</dd>
             </div>
           ))}

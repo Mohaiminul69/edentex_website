@@ -48,10 +48,10 @@ export function SiteFooter() {
             <address className="mt-4 grid gap-2.5 text-[16px] not-italic">
               <a href={`mailto:${site.email}`} className={linkHover}>
                 {site.email}
-              </a>
+              </a>{" "}
               <a href={site.phoneHref} className={linkHover}>
                 {site.phoneDisplay}
-              </a>
+              </a>{" "}
               <p className="leading-[1.45] text-soft">{site.office}</p>
               <p className="text-soft">{site.hours}</p>
             </address>
@@ -59,7 +59,7 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-6">
-          <p className="label-mono text-soft">© 2026 EdenTex Group (ETG) · Photos: Unsplash, Pexels</p>
+          <p className="label-mono text-soft">© 2026 EdenTex Group (ETG) · Photos: Unsplash, Pexels</p>{" "}
           <p className="label-mono text-soft">{site.tagline}</p>
         </div>
       </div>

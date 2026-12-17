@@ -47,7 +47,7 @@ export function CountUp({ value, delay = 0, duration = 1.6 }: { value: string; d
     const nums = parts.flatMap((p, i) => ("target" in p ? [{ ...p, el: numberRefs.current[i] }] : []))
     const show = (progress: number) =>
       nums.forEach(({ el, target, decimals, grouped, text }) => {
-        if (el) el.textContent = progress >= 1 ? text : format(target * progress, decimals, grouped)
+        if (el) el.dataset.show = progress >= 1 ? text : format(target * progress, decimals, grouped)
       })
     if (reduced) return show(1)
     const controls = animate(0, 1, { duration, delay, ease: "easeOut", onUpdate: show, onComplete: () => show(1) })
@@ -61,14 +61,18 @@ export function CountUp({ value, delay = 0, duration = 1.6 }: { value: string; d
 
   return (
     <>
+      {/* The moving digits are drawn by CSS, so the page text holds only the real value below */}
       <span ref={ref} aria-hidden="true" className="tabular-nums motion-reduce:hidden">
         {parts.map((p, i) =>
           "target" in p ? (
-            <span key={i} ref={(el) => void (numberRefs.current[i] = el)}>
-              {format(0, p.decimals, p.grouped)}
-            </span>
+            <span
+              key={i}
+              ref={(el) => void (numberRefs.current[i] = el)}
+              data-show={format(0, p.decimals, p.grouped)}
+              className="before:content-[attr(data-show)]"
+            />
           ) : (
-            <span key={i}>{p.text}</span>
+            <span key={i} data-show={p.text} className="before:content-[attr(data-show)]" />
           ),
         )}
       </span>

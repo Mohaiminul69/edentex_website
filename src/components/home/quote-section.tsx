@@ -49,7 +49,7 @@ export function QuoteSection() {
             id="quote-title"
             className="mt-6 text-[64px] leading-[0.9] font-light tracking-[-0.055em] md:text-[88px] lg:text-[104px]"
           >
-            Send us
+            Send us{" "}
             <br />
             <span className="serif-accent text-mint">a sketch.</span>
           </h2>
@@ -61,7 +61,7 @@ export function QuoteSection() {
           <dl className="mt-11 grid border-t border-dline sm:grid-cols-2">
             {contacts.map((c, i) => (
               <div key={c.term} className={cellClasses(i)}>
-                <dt className="label-mono text-on-dark-label">{c.term}</dt>
+                <dt className="label-mono text-on-dark-label">{c.term}</dt>{" "}
                 <dd
                   className={cn(
                     "mt-1.5",

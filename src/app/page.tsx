@@ -20,7 +20,7 @@ export default function HomePage() {
         topRule
         description={
           <>
-            Audit reports and certificates belong to our partner factories. EdenTex&nbsp;Group is a member of BGBA.
+            Audit reports and certificates belong to our partner factories. EdenTex&nbsp;Group is a member of BGBA.{" "}
             <br />
             Copies available on request.
           </>

@@ -9,9 +9,9 @@ import { Accent } from "@/components/site/section-heading"
 import { SpecLedger, type LedgerStat } from "@/components/site/spec-ledger"
 
 export const metadata: Metadata = {
-  title: "Products · EdenTex Group (ETG)",
+  title: "Knitwear, denim and workwear from Bangladesh | EdenTex Group",
   description:
-    "Knit and woven apparel from the right partner factory. Fabrics, GSM, minimum order and lead time for every range.",
+    "T-shirts, polos, kidswear, denim and workwear from our partner factories in Bangladesh. See fabrics, GSM, minimum order and lead time for every product range.",
 }
 
 const orderTerms: ReadonlyArray<LedgerStat> = [
@@ -31,7 +31,7 @@ export default function ProductsPage() {
         meta="Knit · Woven · Workwear"
         title={
           <>
-            Knit &amp; woven,
+            Knit &amp; woven,{" "}
             <br />
             from the <Accent>right factory.</Accent>
           </>

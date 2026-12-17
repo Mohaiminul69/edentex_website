@@ -39,7 +39,7 @@ export function WhatsAppCta() {
       >
         <Link href={site.quoteHref} className={cn(buttonVariants({ size: "sm" }), "px-4")}>
           Request a quote
-        </Link>
+        </Link>{" "}
         <a
           href={site.whatsappHref}
           className={cn(buttonVariants({ variant: "whatsapp", size: "sm" }), "gap-2 px-4")}

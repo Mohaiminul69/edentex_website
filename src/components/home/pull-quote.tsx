@@ -34,7 +34,7 @@ export function PullQuote() {
           <ol className="mt-7 border-b border-ink/18 text-[17px]">
             {roles.map((r) => (
               <li key={r.who} className="flex justify-between gap-4 border-t border-ink/18 py-3.5">
-                <span className={cn("highlight" in r && "font-medium text-teal-dark")}>{r.who}</span>
+                <span className={cn("highlight" in r && "font-medium text-teal-dark")}>{r.who}</span>{" "}
                 <span className="text-right text-on-sand">{r.does}</span>
               </li>
             ))}

@@ -39,9 +39,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EdenTex Group (ETG) · Apparel buying house in Bangladesh",
+  title: "Apparel buying house in Bangladesh | EdenTex Group (ETG)",
   description:
-    "We source knit and woven apparel through trusted partner factories, then handle sampling, quality control and export. One contact, from sketch to shipment.",
+    "EdenTex Group is a buying house in Dhaka. We source knit and woven apparel from partner factories and manage sampling, quality control and export for buyers.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -81,7 +81,7 @@ export function AllRanges() {
                     : "border-line bg-white text-ink hover:border-ink"
                 )}
               >
-                {f}
+                {f}{" "}
               </button>
             )
           })}

@@ -44,7 +44,7 @@ export function MobileNav({ className }: { className?: string }) {
                     />
                   }
                 >
-                  {item.label}
+                  {item.label}{" "}
                 </SheetClose>
               )
             })}

@@ -94,12 +94,16 @@ export function ProcessSteps() {
                   <div className="flex items-center justify-between gap-3">
                     <span className="text-[56px] leading-none font-light tracking-[-0.04em]">
                       {String(i + 1).padStart(2, "0")}
-                    </span>
+                    </span>{" "}
+                    {/* Decorative badge, drawn by CSS: the text below already says "Free samples" */}
                     {hl && (
-                      <span className="label-mono rounded-full border border-white px-3 py-1.5">Free</span>
+                      <span
+                        aria-hidden="true"
+                        className="label-mono rounded-full border border-white px-3 py-1.5 before:content-['Free']"
+                      />
                     )}
                   </div>
-                  <h3 className="mt-3.5 text-[26px] font-normal tracking-[-0.02em]">{s.title}</h3>
+                  <h3 className="mt-3.5 text-[26px] font-normal tracking-[-0.02em]">{s.title}</h3>{" "}
                   <p className={cn("mt-2 text-[16px] leading-[1.5]", hl ? "text-white" : dark ? "text-on-dark" : "text-soft")}>
                     {s.body}
                   </p>

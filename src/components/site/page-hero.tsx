@@ -62,7 +62,7 @@ function DefaultActions() {
     <>
       <Link href={site.quoteHref} className={buttonVariants()}>
         Request a quote <span aria-hidden="true">→</span>
-      </Link>
+      </Link>{" "}
       <a href={site.whatsappHref} className={buttonVariants({ variant: "outline" })}>
         WhatsApp us
       </a>

@@ -6,9 +6,9 @@ import { PageHero } from "@/components/site/page-hero"
 import { Accent } from "@/components/site/section-heading"
 
 export const metadata: Metadata = {
-  title: "Contact & quote · EdenTex Group (ETG)",
+  title: "Request an apparel quote from Bangladesh | EdenTex Group",
   description:
-    "Tell us what you want to make. Even a rough sketch or reference photo is enough for an initial quote.",
+    "Send a sketch, photo or tech pack to our buying house in Dhaka for an initial quote. Minimum 1,500 pcs per style and colour, free samples in 5–7 working days.",
 }
 
 // No footer CTA band on this page (HANDOFF.md): the form is the call to action.
@@ -20,7 +20,7 @@ export default function ContactPage() {
         meta="Replies by email · 8:00–17:00 GMT+6"
         title={
           <>
-            Tell us what you
+            Tell us what you{" "}
             <br />
             <Accent>want to make.</Accent>
           </>

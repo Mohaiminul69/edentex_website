@@ -13,8 +13,8 @@ const randomChar = () => CHARSET[Math.floor(Math.random() * CHARSET.length)]
  * "Decrypts" a short word such as "AQL" or "CTG": when it scrolls into view, its
  * letters scramble through random characters (in mint) and settle on the real
  * text one by one from the left. Hovering plays it again.
- * The real text is in the HTML from the start, and screen readers only ever get
- * the real text. Nothing moves for reduced-motion users.
+ * The letters are drawn by CSS; the page text holds only the real word, once, so
+ * search engines and screen readers never get the scramble. Nothing moves for reduced-motion users.
  */
 export function DecryptText({ value, delay = 0 }: { value: string; delay?: number }) {
   const ref = useRef<HTMLSpanElement>(null)
@@ -30,7 +30,7 @@ export function DecryptText({ value, delay = 0 }: { value: string; delay?: numbe
     running.current = {}
     letters.current.forEach((el, i) => {
       if (!el) return
-      el.textContent = chars[i]
+      el.dataset.show = chars[i]
       delete el.dataset.scrambling
     })
     // chars comes from value
@@ -48,10 +48,10 @@ export function DecryptText({ value, delay = 0 }: { value: string; delay?: numbe
           letters.current.forEach((el, i) => {
             if (!el || chars[i] === " ") return
             if (i < settled) {
-              el.textContent = chars[i]
+              el.dataset.show = chars[i]
               delete el.dataset.scrambling
             } else {
-              el.textContent = randomChar()
+              el.dataset.show = randomChar()
               el.dataset.scrambling = ""
             }
           })
@@ -77,10 +77,9 @@ export function DecryptText({ value, delay = 0 }: { value: string; delay?: numbe
           <span
             key={i}
             ref={(el) => void (letters.current[i] = el)}
-            className="transition-colors duration-150 data-scrambling:text-mint"
-          >
-            {c}
-          </span>
+            data-show={c}
+            className="transition-colors duration-150 before:content-[attr(data-show)] data-scrambling:text-mint"
+          />
         ))}
       </span>
       <span className="sr-only">{value}</span>

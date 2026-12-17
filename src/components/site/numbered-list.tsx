@@ -27,9 +27,9 @@ export function NumberedList({
           key={item.title}
           className={cn("grid grid-cols-[48px_1fr] gap-5 border-t border-line-grey md:grid-cols-[72px_1fr]", s.row)}
         >
-          <span className="label-mono pt-2 text-teal">{String(i + 1).padStart(2, "0")}</span>
+          <span className="label-mono pt-2 text-teal">{String(i + 1).padStart(2, "0")}</span>{" "}
           <div>
-            <h3 className={cn("font-normal tracking-[-0.025em]", s.title)}>{item.title}</h3>
+            <h3 className={cn("font-normal tracking-[-0.025em]", s.title)}>{item.title}</h3>{" "}
             <p className={cn("text-[17px] text-soft", s.body)}>{item.body}</p>
           </div>
         </li>

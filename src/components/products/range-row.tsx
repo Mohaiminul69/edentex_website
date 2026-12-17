@@ -65,7 +65,7 @@ export function RangeRow({ range, number }: { range: ProductRange; number: numbe
           >
             Request a quote <span aria-hidden="true">&nbsp;→</span>
             <span className="sr-only"> for {range.name}</span>
-          </Link>
+          </Link>{" "}
           <a
             href={site.whatsappHref}
             className="inline-flex min-h-11 items-center whitespace-nowrap text-whatsapp-ink underline-offset-4 hover:underline lg:min-h-0"

@@ -86,7 +86,7 @@ export function ContactAside() {
 function Detail({ term, last, children }: { term: string; last?: boolean; children: React.ReactNode }) {
   return (
     <div className={cn("py-3.5", last ? "pb-0" : "border-b border-line")}>
-      <dt className="label-mono text-soft">{term}</dt>
+      <dt className="label-mono text-soft">{term}</dt>{" "}
       <dd className="mt-1">{children}</dd>
     </div>
   )

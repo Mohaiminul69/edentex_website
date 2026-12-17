@@ -19,9 +19,9 @@ export function Hero() {
               id="hero-title"
               className="text-[56px] leading-[0.92] font-light tracking-[-0.045em] md:text-[80px] lg:text-[clamp(64px,6.67vw,96px)]"
             >
-              Your team
+              Your team{" "}
               <br />
-              on the ground
+              on the ground{" "}
               <br />
               in <span className="serif-accent text-[1.125em] text-teal">Bangladesh.</span>
             </h1>
@@ -32,7 +32,7 @@ export function Hero() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link href={site.quoteHref} className={buttonVariants()}>
                 Request a quote <span aria-hidden="true">→</span>
-              </Link>
+              </Link>{" "}
               <Link href="#quote" className={buttonVariants({ variant: "outline" })}>
                 Get free samples
               </Link>

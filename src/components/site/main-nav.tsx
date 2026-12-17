@@ -23,7 +23,7 @@ export function MainNav({ className }: { className?: string }) {
               active && "text-teal underline decoration-2 underline-offset-8"
             )}
           >
-            {item.label}
+            {item.label}{" "}
           </Link>
         )
       })}

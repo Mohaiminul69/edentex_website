@@ -10,9 +10,9 @@ import { PageHero } from "@/components/site/page-hero"
 import { Accent } from "@/components/site/section-heading"
 
 export const metadata: Metadata = {
-  title: "How we work · EdenTex Group (ETG)",
+  title: "How our Bangladesh buying house works | EdenTex Group",
   description:
-    "EdenTex Group is a Dhaka buying house. We find the right partner factory for each product and manage sampling, quality control and shipping until your goods ship.",
+    "We are a buying house, not a factory. We match your order with a partner factory, then manage free samples, quality control and shipping from Chattogram.",
 }
 
 export default function HowWeWorkPage() {
@@ -23,7 +23,7 @@ export default function HowWeWorkPage() {
         meta="Buying house · Not a factory"
         title={
           <>
-            One team between
+            One team between{" "}
             <br />
             you <Accent>and your factories.</Accent>
           </>

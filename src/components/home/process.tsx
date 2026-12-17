@@ -17,7 +17,7 @@ export function Process() {
           }
           intro={
             <>
-              About 90 days from approved sample to shipment, followed by our team in Bangladesh at every step.
+              About 90 days from approved sample to shipment, followed by our team in Bangladesh at every step.{" "}
               <Link
                 href="/how-we-work"
                 className="mt-5 block w-fit font-medium whitespace-nowrap text-teal underline-offset-4 hover:underline"

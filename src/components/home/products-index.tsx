@@ -36,7 +36,7 @@ export function ProductsIndex() {
           eyebrow="Products"
           title={
             <>
-              Two fabric families.
+              Two fabric families.{" "}
               <br />
               <Accent>One team.</Accent>
             </>
@@ -78,11 +78,11 @@ function ProductRow({ family: f }: { family: (typeof families)[number] }) {
       </div>
 
       <div>
-        <div className="flex flex-wrap gap-2">
+        <ul className="flex flex-wrap gap-2">
           {f.items.map((item) => (
-            <Chip key={item}>{item}</Chip>
+            <Chip key={item}>{item}{" "}</Chip>
           ))}
-        </div>
+        </ul>
         <p className="mt-5 font-medium whitespace-nowrap text-teal underline-offset-4 group-hover:underline">
           {f.cta} <span aria-hidden="true">→</span>
         </p>

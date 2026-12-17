@@ -14,11 +14,10 @@ export function BuyersStrip() {
           {buyers.map((name, i) => (
             <Fragment key={name}>
               {i > 0 && (
-                <li aria-hidden="true" className="text-teal">
-                  ✦
-                </li>
+                // Decorative: drawn by CSS, so search engines and screen readers never read it
+                <li aria-hidden="true" className="text-teal before:content-['✦']" />
               )}
-              <li className="text-[24px] tracking-[-0.02em] md:text-[28px]">{name}</li>
+              <li className="text-[24px] tracking-[-0.02em] md:text-[28px]">{name}{" "}</li>
             </Fragment>
           ))}
         </ul>

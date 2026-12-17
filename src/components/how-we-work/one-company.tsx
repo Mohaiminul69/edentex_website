@@ -50,9 +50,9 @@ export function OneCompany() {
               >
                 <span className={cn("label-mono", "dark" in p ? "text-mint" : "text-teal-dark")}>
                   {String(i + 1).padStart(2, "0")}
-                </span>
+                </span>{" "}
                 <div>
-                  <h3 className="text-[28px] font-normal tracking-[-0.025em]">{p.title}</h3>
+                  <h3 className="text-[28px] font-normal tracking-[-0.025em]">{p.title}</h3>{" "}
                   <p
                     className={cn(
                       "mt-2 text-[16px] leading-[1.5]",
@@ -75,7 +75,7 @@ export function OneCompany() {
 function Connector() {
   return (
     <li aria-hidden="true" className="hidden items-center lg:flex">
-      <svg width="40" height="10" viewBox="0 0 40 10" fill="none">
+      <svg aria-hidden="true" width="40" height="10" viewBox="0 0 40 10" fill="none">
         <line x1="2" y1="5" x2="38" y2="5" stroke="var(--teal-dark)" strokeWidth="2.5" strokeDasharray="6 5" />
       </svg>
     </li>
