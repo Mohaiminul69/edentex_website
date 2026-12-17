@@ -12,13 +12,13 @@ export function SiteHeader() {
       <div className="container-site flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
         <Link href="/" aria-label="EdenTex Group home" className="shrink-0">
           <Image
-            src="/brand/etg-logo.png"
-            width={1600}
-            height={269}
+            src="/brand/edentex-group-logo.png"
+            width={1966}
+            height={340}
             alt="EdenTex Group"
             preload
-            sizes="240px"
-            className="block h-8 w-auto md:h-10"
+            sizes="280px"
+            className="block h-9 w-auto md:h-11 lg:h-12"
           />
         </Link>
 
