@@ -23,7 +23,7 @@ export function SpecTag({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative w-full -rotate-4 rounded-card border-[1.5px] border-ink bg-white px-[30px] pt-[62px] pb-[26px] shadow-[14px_14px_0_var(--mint)]",
+        "relative w-full -rotate-4 rounded-card border-[1.5px] border-ink bg-white px-[30px] max-[374px]:px-5 pt-[62px] pb-[26px] shadow-[14px_14px_0_var(--mint)]",
         className
       )}
     >
