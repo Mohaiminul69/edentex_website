@@ -21,8 +21,8 @@ const families = [
     description: "Denim, twill and canvas, cut and sewn to your pattern.",
     items: ["Denim", "Twill trousers", "Jackets", "Workwear"],
     cta: "Quote a woven style",
-    photo: cloudinary("denim-fabric"),
-    alt: "Close-up of blue denim fabric",
+    photo: cloudinary("denim-jeans-wall"),
+    alt: "Rows of folded denim jeans stacked high",
   },
 ] as const
 

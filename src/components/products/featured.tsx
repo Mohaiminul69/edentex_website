@@ -8,26 +8,27 @@ const featured = [
     title: "T-shirts and polos",
     body: "The core of our range. 100% cotton jersey at 140 GSM for T-shirts, and 180–200 GSM for polos, for men, women and kids.",
     photo: "White T-shirt photo",
-    src: cloudinary("tshirts-folded"),
-    alt: "Folded T-shirts stacked on shelves in neutral colours",
+    src: cloudinary("tshirts-hangers"),
+    alt: "Six short-sleeve T-shirts with button necks, from white to black, on wooden hangers",
+    // Square photo in a 4:3 frame: keep the hangers and the hems in view
+    position: "50% 57%",
   },
   {
     code: "B · Featured",
     title: "Denim and twill",
     body: "Denim trousers and shorts in 98% cotton / 2% elastane, and twill trousers in 100% cotton. Sizes XS to XXXL.",
     photo: "Denim fabric photo",
-    src: cloudinary("denim-stack"),
-    alt: "A stack of folded denim jeans",
+    src: cloudinary("denim-jeans-wall"),
+    alt: "Rows of folded denim jeans stacked high",
   },
   {
     code: "C · Featured",
     title: "Workwear",
     body: "Twill and canvas jackets, bib pants and polyester micro fleece jackets, made for daily wear.",
     photo: "Workwear photo",
-    src: cloudinary("workwear-coverall"),
-    alt: "A person in a dark blue cotton coverall with rolled cuffs",
-    // Portrait photo in a 4:3 frame: keep the collar, chest pocket and cuffs in view
-    position: "50% 20%",
+    // Uploaded already cropped to 4:3, from the collar down
+    src: cloudinary("workwear-jacket-brown"),
+    alt: "A worker in a brown and beige work jacket with chest pockets",
   },
 ] as const
 
@@ -56,6 +57,8 @@ export function Featured() {
                 position={"position" in f ? f.position : undefined}
                 ratio="4 / 3"
                 sizes="(min-width: 1024px) 384px, (min-width: 768px) 33vw, 100vw"
+                // Same frame as the Home product photos: the edge shows even on a white background
+                className="border border-line bg-grey"
               />
               <div>
                 <p className="label-mono text-teal">{f.code}</p>
