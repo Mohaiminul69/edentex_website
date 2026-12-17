@@ -20,7 +20,13 @@ export default function HomePage() {
       <Process />
       <Compliance
         topRule
-        description="Certificates belong to our partner factories. EdenTex Group is a member of BGBA."
+        description={
+          <>
+            Audit reports and certificates belong to our partner factories. EdenTex&nbsp;Group is a member of BGBA.
+            <br />
+            Copies available on request.
+          </>
+        }
         className="pb-[72px] md:pb-[120px]"
       />
       <QuoteSection />
