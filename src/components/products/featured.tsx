@@ -44,7 +44,6 @@ export function Featured() {
               What we make <Accent>most.</Accent>
             </>
           }
-          intro="Drop your own product photos into the frames below."
         />
 
         <ul className="mt-12 grid gap-x-6 gap-y-12 md:mt-16 md:grid-cols-3">
