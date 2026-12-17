@@ -86,7 +86,6 @@ export function ProcessSteps() {
                     alt={s.alt}
                     ratio="16 / 10"
                     sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
-                    className="rounded-[18px]"
                   />
                 )}
                 <div className="px-3">

@@ -230,6 +230,23 @@
   }
 }
 
+/*
+ * G2 card corners. The curve eases in and out of the straight edges instead of
+ * switching abruptly to a circular arc. Every card uses rounded-card or rounded-small.
+ * A squircle looks tighter than an arc of the same radius, so the radii grow to match.
+ * Browsers without corner-shape keep the plain rounded corners.
+ */
+@supports (corner-shape: squircle) {
+  :root {
+    --radius-card: 42px;
+    --radius-small: 33px;
+  }
+  .rounded-card,
+  .rounded-small {
+    corner-shape: squircle;
+  }
+}
+
 /* Smooth in-page jumps (e.g. to #quote), only when the visitor allows motion */
 @media (prefers-reduced-motion: no-preference) {
   html {

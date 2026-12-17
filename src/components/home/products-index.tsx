@@ -95,7 +95,7 @@ function ProductRow({ family: f }: { family: (typeof families)[number] }) {
         aria-hidden="true"
         className={cn(
           f.texture,
-          "relative h-40 overflow-hidden rounded-3xl md:col-start-2 md:row-span-3 md:row-start-1 md:h-[200px] lg:col-start-4 lg:row-span-1"
+          "relative h-40 overflow-hidden rounded-small md:col-start-2 md:row-span-3 md:row-start-1 md:h-[200px] lg:col-start-4 lg:row-span-1"
         )}
       >
         <Image

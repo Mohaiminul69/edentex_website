@@ -44,7 +44,7 @@ export function OneCompany() {
               {i > 0 && <Connector />}
               <li
                 className={cn(
-                  "flex min-h-[240px] flex-col justify-between gap-6 rounded-[26px] p-[30px]",
+                  "flex min-h-[240px] flex-col justify-between gap-6 rounded-card p-[30px]",
                   p.card,
                 )}
               >

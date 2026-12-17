@@ -55,7 +55,7 @@ export function Hero() {
 function HeroArt() {
   return (
     <div className="relative w-full max-w-[520px] pt-[90px] pb-6 motion-safe:animate-fade-up motion-safe:[animation-delay:120ms] lg:h-[620px] lg:max-w-none lg:p-0">
-      <div aria-hidden="true" className="knit absolute top-2.5 right-0 bottom-0 w-[84%] lg:bottom-auto lg:h-[560px]" />
+      <div aria-hidden="true" className="knit absolute rounded-card top-2.5 right-0 bottom-0 w-[84%] lg:bottom-auto lg:h-[560px]" />
       <p className="label-mono absolute top-6 right-[18px] text-[11px] text-soft">
         Swatch · cotton single jersey
       </p>
@@ -68,7 +68,7 @@ function HeroArt() {
         <SpecTag />
       </SwingTag>
 
-      <div className="relative z-10 -mt-16 ml-auto w-[250px] bg-deep px-6 py-[22px] text-white sm:mr-6 lg:absolute lg:right-6 lg:bottom-14 lg:m-0">
+      <div className="relative z-10 -mt-16 ml-auto w-[250px] rounded-small bg-deep px-6 py-[22px] text-white sm:mr-6 lg:absolute lg:right-6 lg:bottom-14 lg:m-0">
         <p className="label-mono text-[11px] text-mint">Free samples</p>
         <p className="mt-1.5 text-xl leading-[1.25] font-medium tracking-[-0.02em]">
           2 pieces per style. We pay the courier too.

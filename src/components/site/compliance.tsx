@@ -42,7 +42,7 @@ export function Compliance({ description, footnote, topRule, className }: Compli
           </div>
 
           {/* 1px gaps over a line-coloured background draw the dividers at any column count */}
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line md:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-4">
             {certificates.map((c) => (
               <li key={c.alt} className="flex h-[150px] items-center justify-center bg-white p-[22px]">
                 <Image

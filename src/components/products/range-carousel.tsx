@@ -68,7 +68,7 @@ export function RangeCarousel({
       theme="light"
       peek={0}
       gap={16}
-      radius={12}
+      radius={26}
       draggable
       round={false}
     />

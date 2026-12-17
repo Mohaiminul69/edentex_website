@@ -39,7 +39,7 @@ function validate(formData: FormData) {
   return validateContactRequest(values, file && { name: file.name, size: file.size })
 }
 
-const card = "rounded-[32px] bg-white shadow-[0_30px_60px_-30px_rgba(15,59,57,0.35)]"
+const card = "rounded-card bg-white shadow-[0_30px_60px_-30px_rgba(15,59,57,0.35)]"
 
 /** The full quote request form on /contact, with an optional attachment. */
 export function ContactForm() {
@@ -134,7 +134,7 @@ export function ContactForm() {
       <FormField id="c-file" label="Tech pack, sketch or photo" optional error={errors.file}>
         <div
           className={cn(
-            "flex flex-col items-start gap-3 rounded-2xl border-[1.5px] border-dashed bg-teal-tint p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4",
+            "flex flex-col items-start gap-3 rounded-small border-[1.5px] border-dashed bg-teal-tint p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4",
             errors.file ? "border-destructive" : "border-teal"
           )}
         >
