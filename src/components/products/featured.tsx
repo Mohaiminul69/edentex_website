@@ -18,8 +18,8 @@ const featured = [
     title: "Denim and twill",
     body: "Denim trousers and shorts in 98% cotton / 2% elastane, and twill trousers in 100% cotton. Sizes XS to XXXL.",
     photo: "Denim fabric photo",
-    src: cloudinary("denim-jeans-wall"),
-    alt: "Rows of folded denim jeans stacked high",
+    src: cloudinary("denim-fabric"),
+    alt: "Close-up of blue denim twill fabric",
   },
   {
     code: "C · Featured",
