@@ -13,7 +13,7 @@
      Exceptions: the callout bands (--sand) have their own colour, and WhatsApp green and the error red
      carry meaning. */
   --hue: 191.5;
-  --teal: oklch(0.528 0.074 var(--hue)); /* the only accent */
+  --teal: #188484; /* the only accent: the logo teal */
   --teal-dark: oklch(0.435 0.062 var(--hue)); /* teal text on sand */
   --mint: oklch(0.882 0.042 var(--hue)); /* accent on dark sections */
   --teal-tint: oklch(0.947 0.014 var(--hue)); /* knit texture base, upload box */
