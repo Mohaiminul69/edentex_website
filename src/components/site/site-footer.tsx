@@ -14,12 +14,11 @@ export function SiteFooter() {
           <div className="md:col-span-2 lg:col-span-1">
             <Link href="/" aria-label="EdenTex Group home" className="inline-block">
               <Image
-                src="/brand/edentex-group-logo.png"
-                width={1966}
-                height={340}
+                src="/brand/edentex-logo.svg"
+                width={631}
+                height={148}
                 alt="EdenTex Group"
-                sizes="260px"
-                className="block h-11 w-auto"
+                className="block h-[60px] w-auto"
               />
             </Link>
             <p className="mt-[18px] max-w-[400px] text-[16px] leading-normal text-soft">
