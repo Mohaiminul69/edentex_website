@@ -4,9 +4,10 @@ import { cn } from "cn"
 
 const certificates = [
   { src: "/certificates/bsci.png", alt: "BSCI", width: 379, height: 148 },
-  { src: "/certificates/oeko-tex-standard-100.png", alt: "OEKO-TEX Standard 100", width: 328, height: 208 },
+  { src: "/certificates/oeko-tex-audit.png", alt: "OEKO-TEX Standard 100", width: 394, height: 128 },
   { src: "/certificates/sedex.png", alt: "Sedex", width: 244, height: 235 },
   { src: "/certificates/accord.png", alt: "Accord", width: 371, height: 188 },
+  { src: "/certificates/gots.png", alt: "Global Organic Textile Standard (GOTS)", width: 554, height: 554, round: true },
 ] as const
 
 type ComplianceProps = {
@@ -41,17 +42,22 @@ export function Compliance({ description, footnote, topRule, className }: Compli
             {description && <p className="mt-3.5 text-[16px] leading-[1.55] text-soft">{description}</p>}
           </div>
 
-          {/* 1px gaps over a line-coloured background draw the dividers at any column count */}
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-4">
+          {/* 1px gaps over a line-coloured background draw the dividers.
+              Five logos: 2 + 2 + 1 full width on phones, 3 + 2 from md up, so no cell is left empty. */}
+          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-6">
             {certificates.map((c) => (
-              <li key={c.alt} className="flex h-[150px] items-center justify-center bg-white p-[22px]">
+              <li
+                key={c.alt}
+                className="flex h-[150px] items-center justify-center bg-white p-[22px] last:col-span-2 md:col-span-2 md:nth-[n+4]:col-span-3"
+              >
                 <Image
                   src={c.src}
                   alt={c.alt}
                   width={c.width}
                   height={c.height}
                   sizes="160px"
-                  className="h-auto max-h-20 w-auto max-w-full"
+                  // the ring of small text needs more height than the other logos to stay readable
+                  className={cn("h-auto w-auto max-w-full", "round" in c ? "max-h-[104px]" : "max-h-20")}
                 />
               </li>
             ))}
